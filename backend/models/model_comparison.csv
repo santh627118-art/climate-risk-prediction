@@ -1,0 +1,4 @@
+Model,Accuracy,Type
+XGBoost,0.75,Ensemble (Boosting)
+Random Forest,0.7444,Ensemble (Bagging)
+Logistic Regression,0.66,Linear

@@ -539,8 +539,32 @@
     </footer>
 
 
-    <script src="js/app.js"></script>
+  
+<script src="js/app.js"></script>
+<script>
+  (async function loadHomeStats() {
+    // Fetch predictions
+    const { predictions } = await fetchAllPredictions();
+    
+    // Count categories
+    const counts = { High: 0, Medium: 0, Low: 0 };
+    predictions.forEach(p => counts[p.risk_category]++);
 
+    // Update the DOM (assuming you have elements with these IDs or classes)
+    // Find the 3 stat boxes in the "Risk Overview" card on the right.
+    // We will search for labels like "Districts", "High Risk", "Updated"
+    
+    document.querySelectorAll('div, span').forEach(el => {
+      const text = el.textContent.trim();
+      if (text === 'Districts' || text === 'DISTRICTS') {
+        if(el.nextElementSibling) el.nextElementSibling.textContent = predictions.length;
+      }
+      if (text === 'High Risk' || text === 'HIGH RISK') {
+        if(el.nextElementSibling) el.nextElementSibling.textContent = counts.High;
+      }
+    });
+  })();
+</script>
 </body>
 
 </html>

@@ -508,17 +508,29 @@
     </footer>
 
 
-    <script>
+    <script src="js/app.js"></script>
+<script>
+  (async function loadReportSummary() {
+    const { predictions } = await fetchAllPredictions();
+    
+    const counts = { High: 0, Medium: 0, Low: 0 };
+    predictions.forEach(p => counts[p.risk_category]++);
 
-        function generateReport() {
+    // Target the summary boxes
+    document.querySelectorAll('div').forEach(el => {
+      const label = el.textContent.trim();
+      // Look for the numbers inside the HIGH/MEDIUM/LOW risk blocks
+      if (label.includes('HIGH RISK') && el.querySelector('.text-4xl, h2, strong')) {
+         // Update the large number
+         const num = el.querySelector('.text-4xl, h2, strong');
+         if(num) num.textContent = counts.High;
+      }
+    });
 
-            alert(
-                "Report generation will be connected to the backend."
-            );
-
-        }
-
-    </script>
+    // A simpler way: If you know the IDs, replace the selectors above with:
+    // document.getElementById('reportHighCount').textContent = counts.High;
+  })();
+</script>
 
 </body>
 

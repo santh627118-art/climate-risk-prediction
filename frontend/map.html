@@ -52,11 +52,13 @@
             position: relative;
         }
 
+       
         #riskMap {
-            width: 100%;
-            height: 100%;
-        }
-
+  height: 600px;
+  width: 100%;
+  border-radius: 10px;
+  z-index: 1;
+}
         .map-controls {
             background: #0c1b2b;
             border: 1px solid rgba(255,255,255,0.08);
@@ -446,199 +448,93 @@
     </footer>
 
 
-    <!-- LEAFLET -->
+   <script src="js/app.js"></script>
+   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-    <script
-        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
-    </script>
+<script>
+  // 1. Create the map
+  const map = L.map('riskMap').setView([19.75, 75.71], 7);
 
+  // 2. Base tile layer
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 12,
+    attribution: '© OpenStreetMap'
+  }).addTo(map);
 
-    <script>
+  // 3. GeoJSON → API name mapping
+  const geojsonToApi = {
+    "Ahmadnagar":     "Ahmednagar",
+    "Bid":            "Beed",
+    "Buldana":        "Buldhana",
+    "Gondiya":        "Gondia",
+    "Raigarh":        "Raigad",
+    "Mumbai":         "Mumbaicity",
+    "Mumbai Suburban":"Mumbaisuburban",
+    "Palghar":        "Palghar"
+  };
 
-        const map = L.map('riskMap').setView(
-            [19.7515, 75.7139],
-            6
-        );
+  // 4. Risk → color mapping
+  function riskColor(cat) {
+    if (cat === "High")   return "#ef4444";
+    if (cat === "Medium") return "#f59e0b";
+    if (cat === "Low")    return "#22c55e";
+    return "#6b7280";   // grey for "No Data"
+  }
 
+  // 5. Load predictions, then GeoJSON
+  (async function buildMap() {
+    // Fetch predictions from backend
+    const { predictions } = await fetchAllPredictions();
 
-        L.tileLayer(
-            'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-            {
-                attribution: '&copy; OpenStreetMap contributors'
-            }
-        ).addTo(map);
-
-
-       fetch('assets/data/maharashtra_districts.geojson')
-    .then(response => response.json())
-    .then(data => {
-function getDistrictName(feature) {
-    console.log("DISTRICT DATA:", feature.properties);
-
-    return (
-        feature.properties.DISTRICT ||
-        feature.properties.district ||
-        feature.properties.NAME ||
-        feature.properties.NAME_2 ||
-        ""
-    ).toLowerCase().trim();
-}
-
-function getDistrictRisk(feature) {
-    const district = getDistrictName(feature);
-
-    if (
-        district.includes("mumbai")
-    ) {
-        return "high";
-    }
-
-    if (
-        district.includes("nagpur")
-    ) {
-        return "high";
-    }
-
-    if (
-        district.includes("pune")
-    ) {
-        return "medium";
-    }
-
-    if (
-        district.includes("nashik")
-    ) {
-        return "medium";
-    }
-
-    if (
-        district.includes("ratnagiri")
-    ) {
-        return "low";
-    }
-
-    return "low";
-}
-
-function getRiskColor(risk) {
-    if (risk === "high") return "#ef4444";
-    if (risk === "medium") return "#f59e0b";
-    return "#22c55e";
-}
-
-const districtLayers = [];
-
-L.geoJSON(data, {
-
-          style: function(feature) {
-    return {
-        color: "#42e27b",
-        weight: 1,
-        fillColor: getRiskColor(getDistrictRisk(feature)),
-        fillOpacity: 0.65
-    };
-},
-
-            onEachFeature: function(feature, layer) {
-districtLayers.push({
-    layer: layer,
-    risk: getDistrictRisk(feature)
-});
-                const district =
-                    feature.properties.DISTRICT ||
-                    feature.properties.district ||
-                    feature.properties.NAME ||
-                    "District";
-
-                const risk = getDistrictRisk(feature);
-
-const riskLabel =
-    risk.charAt(0).toUpperCase() + risk.slice(1);
-
-layer.bindPopup(`
-    <div class="district-popup">
-        <div class="popup-label">
-            DISTRICT
-        </div>
-
-        <h3>${district}</h3>
-
-        <div class="popup-risk">
-            <span class="popup-dot ${risk}-dot"></span>
-            <span>
-                Risk Level: <strong>${riskLabel}</strong>
-            </span>
-        </div>
-
-        <div class="popup-note">
-            Climate risk assessment
-        </div>
-    </div>
-`);
-
-                layer.on({
-                    mouseover: function(e) {
-                        e.target.setStyle({
-                            weight: 2,
-                            color: "#42e27b",
-                            fillOpacity: 0.85
-                        });
-                    },
-
-                    mouseout: function(e) {
-                        e.target.setStyle({
-                            weight: 1,
-                            color: "#42e27b",
-                            fillOpacity: 0.65
-                        });
-                    }
-                });
-            }
-
-        }).addTo(map);
-
-    })
-
-    .catch(error => {
-        console.error(
-            "GeoJSON could not be loaded:",
-            error
-        );
-    });
-function filterRisk(selectedRisk) {
-
-    districtLayers.forEach(item => {
-
-        if (item.risk === selectedRisk) {
-            item.layer.setStyle({
-                opacity: 1,
-                fillOpacity: 0.75
-            });
-        } else {
-            item.layer.setStyle({
-                opacity: 0.15,
-                fillOpacity: 0.05
-            });
-        }
-
+    // Build a lookup: { "Pune": {risk_category: "Medium", confidence: 0.81}, ... }
+    const riskByDistrict = {};
+    predictions.forEach(p => {
+      riskByDistrict[p.district] = p;
     });
 
-}
+    // Fetch GeoJSON
+    const geojson = await (await fetch('assets/data/maharashtra_districts.geojson')).json();
 
+    // Draw
+    L.geoJSON(geojson, {
+      style: (feature) => {
+        const gjName = feature.properties.dtname;
+        const apiName = geojsonToApi[gjName] || gjName;
+        const pred = riskByDistrict[apiName];
 
-function showAllRisks() {
+        return {
+          color: "#0b1a2b",
+          weight: 1,
+          fillColor: pred ? riskColor(pred.risk_category) : "#6b7280",
+          fillOpacity: 0.7
+        };
+      },
 
-    districtLayers.forEach(item => {
+      onEachFeature: (feature, layer) => {
+        const gjName = feature.properties.dtname;
+        const apiName = geojsonToApi[gjName] || gjName;
+        const pred = riskByDistrict[apiName];
 
-        item.layer.setStyle({
-            opacity: 1,
-            fillOpacity: 0.65
-        });
+        const riskLabel = pred ? pred.risk_category : "No Data";
+        const conf      = pred ? (pred.confidence * 100).toFixed(1) + "%" : "—";
+        const color     = riskColor(riskLabel);
 
-    });
+        layer.bindPopup(`
+          <div style="font-family:Inter,sans-serif;min-width:180px;">
+            <strong style="font-size:15px;">${gjName}</strong><br>
+            <span style="color:${color};font-weight:600;">${riskLabel.toUpperCase()} RISK</span><br>
+            <small>Confidence: ${conf}</small>
+          </div>
+        `);
 
-}
-    </script>
+        layer.on('mouseover', () => layer.setStyle({ fillOpacity: 0.9, weight: 2 }));
+        layer.on('mouseout',  () => layer.setStyle({ fillOpacity: 0.7, weight: 1 }));
+      }
+    }).addTo(map);
+
+    console.log("✅ Map rendered with live predictions");
+  })();
+</script>
 
 </body>
 

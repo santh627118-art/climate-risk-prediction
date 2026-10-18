@@ -293,7 +293,7 @@
                             type="number"
                             id="rainfall"
                             placeholder="Enter rainfall"
-                        >
+                        step="any">
 
                     </div>
 
@@ -307,7 +307,7 @@
                         <input
                             type="number"
                             id="temperature"
-                            placeholder="Enter temperature"
+                            placeholder="Enter temperature" step="any"
                         >
 
                     </div>
@@ -323,6 +323,7 @@
                             type="number"
                             id="population"
                             placeholder="Enter population density"
+                            step="any"
                         >
 
                     </div>
@@ -438,88 +439,81 @@
 
     </footer>
 
+<script src="js/app.js"></script>
+<script>
+  // ---------- Populate district dropdown ----------
+  (async function loadDistricts() {
+    const select = document.getElementById("district");
+    const { districts } = await fetchDistricts();
+    select.innerHTML = '<option value="">Choose district</option>' +
+      districts.map(d => `<option value="${d}">${d}</option>`).join('');
+  })();
 
-    <script>
+  // ---------- Auto-fill climate fields when district is selected ----------
+  document.getElementById("district").addEventListener("change", async (e) => {
+    const name = e.target.value;
+    if (!name) return;
+    const stats = await fetchDistrictStats(name);
+    if (!stats) return;
+    document.getElementById("rainfall").value    = stats.avg_rain;
+    document.getElementById("temperature").value = stats.avg_temp;
+    // population not in our stats — leave as is
+  });
 
-        const form =
-            document.getElementById("predictionForm");
+  // ---------- Handle form submit ----------
+  document.getElementById("predictionForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
 
-        form.addEventListener("submit", function(event) {
+    const district    = document.getElementById("district").value;
+    const rainfall    = parseFloat(document.getElementById("rainfall").value);
+    const temperature = parseFloat(document.getElementById("temperature").value);
 
-            event.preventDefault();
+    if (!district) { alert("Please select a district"); return; }
 
-            const district =
-                document.getElementById("district").value;
+    const stats = await fetchDistrictStats(district);
+    if (!stats) { alert("District not found"); return; }
 
-            const rainfall =
-                document.getElementById("rainfall").value;
+    const payload = {
+      avg_temp:     temperature,
+      max_temp:     temperature + 5,
+      min_temp:     temperature - 8,
+      avg_rain:     rainfall,
+      rain_std:     stats.rain_std,
+      total_rain:   rainfall * 30,
+      avg_humidity: stats.avg_humidity,
+      avg_wind:     stats.avg_wind,
+    };
 
-            const temperature =
-                document.getElementById("temperature").value;
+    const result = await predictRisk(payload);
 
-            const population =
-                document.getElementById("population").value;
+    // ---------- Update UI using the IDs in the HTML ----------
+    const scoreEl   = document.getElementById("riskScore");
+    const titleEl   = document.getElementById("riskTitle");
+    const descEl    = document.getElementById("riskDescription");
+    const badgeEl   = document.getElementById("riskLevel");
 
+    // score circle
+    scoreEl.textContent = Math.round(result.confidence * 100);
 
-            if (!district || !rainfall ||
-                !temperature || !population) {
+    // title
+    titleEl.textContent = `${district} Risk Assessment`;
 
-                alert("Please fill all the fields.");
+    // description
+    descEl.textContent =
+      `Predicted risk: ${result.risk_category} — confidence ${(result.confidence*100).toFixed(1)}%`;
 
-                return;
-            }
+    // badge
+    const color = riskColor(result.risk_category);
+    badgeEl.textContent = `${result.risk_category.toUpperCase()} RISK`;
+    badgeEl.style.background = color + "22";
+    badgeEl.style.color = color;
+    badgeEl.style.border = `1px solid ${color}55`;
 
-
-            /*
-                Temporary frontend demonstration.
-
-                Later this will call the backend
-                machine-learning prediction API.
-            */
-
-            const score =
-                Math.floor(
-                    Math.random() * 40
-                ) + 50;
-
-
-            let level;
-
-            if (score >= 75) {
-
-                level = "HIGH RISK";
-
-            } else if (score >= 55) {
-
-                level = "MEDIUM RISK";
-
-            } else {
-
-                level = "LOW RISK";
-
-            }
-
-
-            document.getElementById("riskScore")
-                .textContent = score;
-
-
-            document.getElementById("riskTitle")
-                .textContent =
-                district + " Risk Assessment";
-
-
-            document.getElementById("riskLevel")
-                .textContent = level;
-
-
-            document.getElementById("riskDescription")
-                .textContent =
-                "The selected district has been assessed using the provided climate indicators.";
-
-        });
-
-    </script>
+    // circle glow matches risk color
+    document.querySelector(".result-circle").style.borderColor = color;
+    scoreEl.style.color = color;
+  });
+</script>
 
 </body>
 

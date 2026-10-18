@@ -469,9 +469,11 @@
         grid-template-columns: 1fr;
     }
 }
+
 .risk-chart {
-    height: 280px;
     position: relative;
+    height: 320px;
+    padding: 20px;
 }
 .district {
     cursor: pointer;
@@ -935,79 +937,138 @@
         </div>
 
     </footer>
+<script src="js/app.js"></script>
 <script>
-    const ctx = document.getElementById('riskChart');
+  // ---- Load summary counts ----
+  (async function loadSummary() {
+    const { predictions } = await fetchAllPredictions();
+    const counts = summarize(predictions);
 
-    new Chart(ctx, {
-        type: 'doughnut',
-
-        data: {
-            labels: [
-                'High Risk',
-                'Medium Risk',
-                'Low Risk'
-            ],
-
-            datasets: [{
-                data: [12, 15, 9],
-                backgroundColor: [
-                    '#ff6464',
-                    '#ffbd4a',
-                    '#42e27b'
-                ],
-                borderWidth: 0,
-                hoverOffset: 8
-            }]
-        },
-
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            cutout: '68%',
-
-            plugins: {
-                legend: {
-                    position: 'bottom',
-
-                    labels: {
-                        color: '#8999a8',
-                        padding: 18,
-                        font: {
-                            size: 11
-                        }
-                    }
-                }
-            }
-        }
+    // Update the 4 stat cards
+    const cards = document.querySelectorAll('.stat-card, .metric-card, [class*="card"]');
+    // Better: target by label text
+    document.querySelectorAll('span').forEach(el => {
+      const t = el.textContent.trim();
+      if (t === "TOTAL DISTRICTS") el.nextElementSibling.textContent = predictions.length;
+      if (t === "HIGH RISK") el.nextElementSibling.textContent = counts.High;
+      if (t === "MEDIUM RISK") el.nextElementSibling.textContent = counts.Medium;
+      if (t === "LOW RISK") el.nextElementSibling.textContent = counts.Low;
     });
-</script>
-<script>
-  function showDistrictRisk(district, risk) {
 
-    document.getElementById('modalDistrictName').textContent = district;
-    document.getElementById('modalRiskLevel').textContent = risk;
-
-    const dot = document.getElementById('modalRiskDot');
-
-    if (risk === 'HIGH') {
-        dot.style.background = '#ff6464';
-    } 
-    else if (risk === 'MEDIUM') {
-        dot.style.background = '#ffbd4a';
-    } 
-    else {
-        dot.style.background = '#42e27b';
+    // ---- Rebuild district list ----
+    const list = document.querySelector('.district-list');
+    if (list) {
+      list.innerHTML = predictions.map(p => `
+        <div class="district" onclick="showDistrictRisk('${p.district}', '${p.risk_category}')">
+          <div class="district-name">${p.district}</div>
+          <span class="risk-badge" style="background:${riskColor(p.risk_category)}22;color:${riskColor(p.risk_category)}">
+            ${p.risk_category.toUpperCase()}
+          </span>
+        </div>`).join('');
     }
 
-    document.getElementById('districtModal')
-        .classList.add('active');
+    // ---------- Draw donut chart ----------
+const canvas = document.getElementById('riskChart');
+if (canvas) {
+  window.riskChart = new Chart(canvas, {
+    type: 'doughnut',
+    data: {
+      labels: ['High Risk', 'Medium Risk', 'Low Risk'],
+      datasets: [{
+        data: [counts.High, counts.Medium, counts.Low],
+        backgroundColor: ['#ef4444', '#f59e0b', '#22c55e'],
+        borderWidth: 0,
+        hoverOffset: 8
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      cutout: '65%',
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: {
+            color: '#d5dee7',
+            font: { size: 12 },
+            padding: 16,
+            usePointStyle: true
+          }
+        }
+      }
+    }
+  });
 }
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="js/app.js"></script>
+<script>
+  // ---- Load data and update page ----
+  (async function loadSummary() {
+    const { predictions } = await fetchAllPredictions();
+    const counts = { High: 0, Medium: 0, Low: 0 };
+    predictions.forEach(p => counts[p.risk_category]++);
 
+    // Update stat cards
+    document.querySelectorAll('span').forEach(el => {
+      const t = el.textContent.trim();
+      if (t === "TOTAL DISTRICTS") el.nextElementSibling.textContent = predictions.length;
+      if (t === "HIGH RISK")       el.nextElementSibling.textContent = counts.High;
+      if (t === "MEDIUM RISK")     el.nextElementSibling.textContent = counts.Medium;
+      if (t === "LOW RISK")        el.nextElementSibling.textContent = counts.Low;
+    });
 
-function closeDistrictModal() {
-    document.getElementById('districtModal')
-        .classList.remove('active');
-}
+    // Build district list
+    const list = document.querySelector('.district-list');
+    if (list) {
+      list.innerHTML = predictions.map(p => `
+        <div class="district" onclick="showDistrictRisk('${p.district}', '${p.risk_category}')">
+          <div class="district-name">${p.district}</div>
+          <span class="risk-badge" style="background:${riskColor(p.risk_category)}22;color:${riskColor(p.risk_category)}">
+            ${p.risk_category.toUpperCase()}
+          </span>
+        </div>`).join('');
+    }
+
+    // Draw donut chart
+    const canvas = document.getElementById('riskChart');
+    if (canvas) {
+      new Chart(canvas, {
+        type: 'doughnut',
+        data: {
+          labels: ['High Risk', 'Medium Risk', 'Low Risk'],
+          datasets: [{
+            data: [counts.High, counts.Medium, counts.Low],
+            backgroundColor: ['#ef4444', '#f59e0b', '#22c55e'],
+            borderWidth: 0,
+            hoverOffset: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '65%',
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: '#d5dee7', font: { size: 12 }, padding: 16, usePointStyle: true }
+            }
+          }
+        }
+      });
+    }
+  })();
+
+  // ---- Modal ----
+  function showDistrictRisk(district, risk) {
+    document.getElementById('modalDistrictName').textContent = district;
+    document.getElementById('modalRiskLevel').textContent = risk.toUpperCase();
+    document.getElementById('modalRiskDot').style.background = riskColor(risk);
+    document.getElementById('districtModal').classList.add('active');
+  }
+
+  function closeDistrictModal() {
+    document.getElementById('districtModal').classList.remove('active');
+  }
 </script>
 </body>
 
