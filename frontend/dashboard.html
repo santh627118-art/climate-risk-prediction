@@ -1,8 +1,8 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
-<head> 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -12,142 +12,47 @@
 
     <style>
         /* CLEAN DASHBOARD */
-
-.dashboard-page {
-    padding: 40px 7%;
-}
-
-.dashboard-header {
-    margin-bottom: 25px;
-}
-
-.dashboard-header h1 {
-    font-size: 36px;
-}
-
-.dashboard-header p {
-    font-size: 13px;
-    margin-top: 5px;
-}
-
-.dashboard-date {
-    display: none;
-}
-
-
-/* SMALL STAT CARDS */
-
-.dashboard-stats {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    margin-bottom: 22px;
-}
-
-.stat-box {
-    padding: 18px 20px;
-    border-radius: 8px;
-}
-
-.stat-box h2 {
-    margin: 6px 0 0;
-    font-size: 30px;
-}
-
-
-/* MAIN AREA */
-
-.dashboard-main {
-    grid-template-columns: 1.5fr 0.8fr;
-    gap: 18px;
-}
-
-.dashboard-panel {
-    padding: 22px;
-    border-radius: 9px;
-}
-
-
-/* DISTRICT LINES */
-
-.district-list {
-    gap: 7px;
-}
-
-.district {
-    grid-template-columns: 1fr 180px 75px;
-    padding: 12px 14px;
-    background: transparent;
-    border-bottom: 1px solid rgba(255,255,255,0.07);
-    border-radius: 0;
-}
-
-.district:last-child {
-    border-bottom: none;
-}
-
-.district:hover {
-    transform: none;
-    background: rgba(66, 226, 123, 0.04);
-}
-
-.district-name {
-    font-size: 13px;
-}
-
-.risk-bar-small {
-    height: 4px;
-}
-
-.risk-badge {
-    font-size: 9px;
-    padding: 5px 8px;
-}
-
-
-/* CHART */
-
-.risk-chart {
-    height: 260px;
-}
-        .stat-clickable {
-    cursor: pointer;
-}
-
-.stat-clickable::after {
-    content: "→";
-    position: absolute;
-    right: 18px;
-    bottom: 16px;
-    color: #526577;
-    font-size: 16px;
-    transition: 0.2s ease;
-}
-
-.stat-clickable:hover::after {
-    color: #42e27b;
-    transform: translateX(4px);
-}
         .dashboard-page {
-            padding: 55px 8%;
+            padding: 40px 7%;
             background: #06111f;
             min-height: calc(100vh - 78px);
+        }
+
+        /* 1. CRITICAL ALERT TICKER */
+        .alert-ticker {
+            background: rgba(255, 100, 100, 0.1);
+            border: 1px solid rgba(255, 100, 100, 0.3);
+            color: #ff6464;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .alert-ticker marquee {
+            width: 100%;
         }
 
         .dashboard-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
-            margin-bottom: 35px;
+            margin-bottom: 25px;
         }
 
         .dashboard-header h1 {
-            font-size: 38px;
+            font-size: 36px;
             margin: 8px 0;
         }
 
         .dashboard-header p {
-            color: #8999a8;
             font-size: 13px;
+            color: #8999a8;
         }
 
         .dashboard-date {
@@ -158,18 +63,28 @@
             border-radius: 6px;
         }
 
+        /* SMALL STAT CARDS */
         .dashboard-stats {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 16px;
-            margin-bottom: 35px;
+            gap: 12px;
+            margin-bottom: 22px;
         }
 
         .stat-box {
+            padding: 18px 20px;
+            border-radius: 8px;
             background: linear-gradient(145deg, #102438, #091725);
             border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 10px;
-            padding: 22px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+            cursor: pointer;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-4px);
+            border-color: rgba(66, 226, 123, 0.25);
         }
 
         .stat-box span {
@@ -179,38 +94,45 @@
         }
 
         .stat-box h2 {
-            font-size: 34px;
-            margin: 10px 0 3px;
+            margin: 6px 0 0;
+            font-size: 30px;
         }
 
-        .stat-box p {
-            color: #8999a8;
-            font-size: 11px;
-        }
+        .green { color: #42e27b; }
+        .red { color: #ff6464; }
+        .yellow { color: #ffbd4a; }
 
-        .green {
-            color: #42e27b;
+        /* 2. STATE AVERAGE METRICS */
+        .state-metrics {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 22px;
         }
-
-        .red {
-            color: #ff6464;
+        .metric-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 12px 20px;
+            border-radius: 8px;
+            flex: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
+        .metric-card span { font-size: 11px; color: #8999a8; }
+        .metric-card strong { font-size: 16px; color: #fff; }
 
-        .yellow {
-            color: #ffbd4a;
-        }
-
+        /* MAIN AREA */
         .dashboard-main {
             display: grid;
-            grid-template-columns: 1.4fr 0.6fr;
-            gap: 20px;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 18px;
         }
 
         .dashboard-panel {
+            padding: 22px;
+            border-radius: 9px;
             background: #0c1b2b;
             border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 10px;
-            padding: 25px;
         }
 
         .panel-title {
@@ -220,61 +142,59 @@
             margin-bottom: 25px;
         }
 
-        .panel-title h2 {
-            font-size: 18px;
-        }
-
-        .panel-title a {
-            color: #42e27b;
+        .panel-title h2 { font-size: 18px; }
+        
+        .view-map-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 13px;
+            border: 1px solid rgba(66, 226, 123, 0.25);
+            border-radius: 6px;
+            background: rgba(66, 226, 123, 0.06);
+            color: #42e27b !important;
+            text-decoration: none;
             font-size: 11px;
+            transition: all 0.2s ease;
+        }
+        .view-map-btn:hover {
+            background: rgba(66, 226, 123, 0.12);
+            border-color: rgba(66, 226, 123, 0.5);
+            transform: translateY(-1px);
         }
 
+        /* DISTRICT LIST */
         .district-list {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 7px;
+            max-height: 500px;
+            overflow-y: auto;
+            padding-right: 5px;
         }
+
+        .district-list::-webkit-scrollbar { width: 6px; }
+        .district-list::-webkit-scrollbar-thumb { background: rgba(66, 226, 123, 0.2); border-radius: 10px; }
 
         .district {
             display: grid;
-            grid-template-columns: 1fr 100px 80px;
-            align-items: center;
-            gap: 15px;
-            padding: 14px;
-            background: rgba(255,255,255,0.025);
-            border-radius: 7px;
+            grid-template-columns: 1fr 75px;
+            padding: 12px 14px;
+            background: transparent;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .district:hover {
+            transform: translateX(5px);
+            background: rgba(66, 226, 123, 0.06);
         }
 
         .district-name {
             font-size: 13px;
-        }
-
-        .risk-bar-small {
-            height: 5px;
-            background: #172b3d;
-            border-radius: 10px;
-            overflow: hidden;
-        }
-
-        .risk-bar-small span {
-            display: block;
-            height: 100%;
-            border-radius: 10px;
-        }
-
-        .bar-red {
-            width: 82%;
-            background: #ff6464;
-        }
-
-        .bar-yellow {
-            width: 61%;
-            background: #ffbd4a;
-        }
-
-        .bar-green {
-            width: 32%;
-            background: #42e27b;
+            display: flex;
+            align-items: center;
         }
 
         .risk-badge {
@@ -285,791 +205,431 @@
             border-radius: 15px;
         }
 
-        .badge-high {
-            color: #ff6464;
-            background: rgba(255,100,100,0.1);
-        }
-
-        .badge-medium {
-            color: #ffbd4a;
-            background: rgba(255,189,74,0.1);
-        }
-
-        .badge-low {
-            color: #42e27b;
-            background: rgba(66,226,123,0.1);
-        }
-
-        .risk-summary {
+        /* SEARCH & FILTERS */
+        .filter-controls {
             display: flex;
-            flex-direction: column;
-            gap: 20px;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
         }
 
-        .summary-item {
-            padding: 18px;
-            border-radius: 8px;
-            background: rgba(255,255,255,0.025);
+        .search-input {
+            flex: 1;
+            padding: 8px 12px;
+            background: #06111f;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 6px;
+            color: white;
+            font-size: 12px;
+            outline: none;
         }
 
-        .summary-item-top {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 9px;
-        }
+        .search-input:focus { border-color: #42e27b; }
 
-        .summary-item span {
+        .filter-btn {
+            padding: 8px 12px;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.1);
             color: #8999a8;
+            border-radius: 6px;
             font-size: 11px;
+            cursor: pointer;
+            transition: 0.2s;
         }
 
-        .summary-item strong {
-            font-size: 16px;
+        .filter-btn.active {
+            background: rgba(66, 226, 123, 0.1);
+            color: #42e27b;
+            border-color: #42e27b;
         }
 
-        .summary-line {
-            height: 5px;
-            background: #172b3d;
-            border-radius: 10px;
-            overflow: hidden;
+        /* CHARTS */
+        .risk-chart {
+            position: relative;
+            height: 250px;
+            padding: 10px;
+            margin-bottom: 20px;
+        }
+        .top-chart {
+            position: relative;
+            height: 220px;
+            padding: 10px;
         }
 
-        .summary-line span {
-            display: block;
-            height: 100%;
+        /* MODAL */
+        .district-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
         }
-
-        .summary-high {
-            width: 67%;
-            background: #ff6464;
+        .district-modal.active { display: flex; }
+        .district-modal-content {
+            position: relative;
+            width: 360px;
+            background: #0c1b2b;
+            border: 1px solid rgba(66, 226, 123, 0.2);
+            border-radius: 14px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
         }
-
-        .summary-medium {
-            width: 76%;
-            background: #ffbd4a;
+        .modal-close {
+            position: absolute; top: 15px; right: 18px;
+            border: none; background: transparent; color: #8999a8;
+            font-size: 25px; cursor: pointer;
         }
-
-        .summary-low {
-            width: 43%;
-            background: #42e27b;
+        .modal-label { color: #42e27b; font-size: 9px; letter-spacing: 1.5px; }
+        .district-modal-content h2 { margin: 10px 0 25px; font-size: 28px; }
+        .modal-risk {
+            display: flex; align-items: center; gap: 15px;
+            padding: 18px; background: rgba(255,255,255,0.03); border-radius: 9px;
         }
+        #modalRiskDot { width: 13px; height: 13px; border-radius: 50%; }
+        .modal-risk small { display: block; color: #718394; font-size: 10px; margin-bottom: 5px; }
+        .modal-risk strong { font-size: 15px; }
 
         @media (max-width: 900px) {
-
-            .dashboard-stats {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .dashboard-main {
-                grid-template-columns: 1fr;
-            }
+            .dashboard-stats { grid-template-columns: repeat(2, 1fr); }
+            .dashboard-main { grid-template-columns: 1fr; }
+            .state-metrics { flex-direction: column; }
         }
-
         @media (max-width: 600px) {
-
-            .dashboard-page {
-                padding: 40px 6%;
-            }
-
-            .dashboard-header {
-                align-items: flex-start;
-                flex-direction: column;
-                gap: 15px;
-            }
-
-            .dashboard-stats {
-                grid-template-columns: 1fr;
-            }
-
-            .district {
-                grid-template-columns: 1fr;
-            }
+            .dashboard-page { padding: 40px 6%; }
+            .dashboard-header { align-items: flex-start; flex-direction: column; gap: 15px; }
+            .dashboard-stats { grid-template-columns: 1fr; }
+            .district { grid-template-columns: 1fr 75px; }
         }
-        /* CLIMATE INDICATORS */
-
-.climate-panel {
-    margin-top: 20px;
-}
-
-.panel-subtitle {
-    color: #718394;
-    font-size: 10px;
-    margin-top: 5px;
-}
-
-.indicator-status {
-    color: #42e27b;
-    background: rgba(66,226,123,0.08);
-    border: 1px solid rgba(66,226,123,0.15);
-    padding: 6px 10px;
-    border-radius: 15px;
-    font-size: 8px;
-    letter-spacing: 1px;
-}
-
-.indicator-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 15px;
-}
-
-.indicator-card {
-    background: rgba(255,255,255,0.025);
-    border: 1px solid rgba(255,255,255,0.05);
-    border-radius: 8px;
-    padding: 18px;
-}
-
-.indicator-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 14px;
-}
-
-.indicator-top span {
-    color: #8999a8;
-    font-size: 9px;
-    letter-spacing: 1px;
-}
-
-.indicator-top strong {
-    color: #42e27b;
-    font-size: 15px;
-}
-
-.indicator-bar {
-    height: 5px;
-    background: #172b3d;
-    border-radius: 10px;
-    overflow: hidden;
-    margin-bottom: 10px;
-}
-
-.indicator-bar span {
-    display: block;
-    height: 100%;
-    background: #42e27b;
-    border-radius: 10px;
-}
-
-.indicator-card small {
-    color: #617282;
-    font-size: 9px;
-}
-
-@media (max-width: 900px) {
-    .indicator-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 600px) {
-    .indicator-grid {    
-        grid-template-columns: 1fr;
-    }
-}
-
-.risk-chart {
-    position: relative;
-    height: 320px;
-    padding: 20px;
-}
-.district {
-    cursor: pointer;
-    transition: transform 0.2s ease, background 0.2s ease;
-}
-
-.district:hover {
-    transform: translateX(5px);
-    background: rgba(66, 226, 123, 0.06);
-}
-.district-modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.65);
-    backdrop-filter: blur(5px);
-    align-items: center;
-    justify-content: center;
-    z-index: 9999;
-}
-
-.district-modal.active {
-    display: flex;
-}
-
-.district-modal-content {
-    position: relative;
-    width: 360px;
-    background: #0c1b2b;
-    border: 1px solid rgba(66, 226, 123, 0.2);
-    border-radius: 14px;
-    padding: 30px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-}
-
-.modal-close {
-    position: absolute;
-    top: 15px;
-    right: 18px;
-    border: none;
-    background: transparent;
-    color: #8999a8;
-    font-size: 25px;
-    cursor: pointer;
-}
-
-.modal-label {
-    color: #42e27b;
-    font-size: 9px;
-    letter-spacing: 1.5px;
-}
-
-.district-modal-content h2 {
-    margin: 10px 0 25px;
-    font-size: 28px;
-}
-
-.modal-risk {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    padding: 18px;
-    background: rgba(255,255,255,0.03);
-    border-radius: 9px;
-}
-
-#modalRiskDot {
-    width: 13px;
-    height: 13px;
-    border-radius: 50%;
-}
-
-.modal-risk small,
-.modal-info span {
-    display: block;
-    color: #718394;
-    font-size: 10px;
-    margin-bottom: 5px;
-}
-
-.modal-risk strong {
-    font-size: 15px;
-}
-
-.modal-info {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-top: 15px;
-}
-
-.modal-info > div {
-    padding: 15px;
-    background: rgba(255,255,255,0.025);
-    border-radius: 8px;
-}
-
-.modal-info strong {
-    font-size: 12px;
-}
-.view-map-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 13px;
-    border: 1px solid rgba(66, 226, 123, 0.25);
-    border-radius: 6px;
-    background: rgba(66, 226, 123, 0.06);
-    color: #42e27b !important;
-    text-decoration: none;
-    transition: all 0.2s ease;
-}
-
-.view-map-btn:hover {
-    background: rgba(66, 226, 123, 0.12);
-    border-color: rgba(66, 226, 123, 0.5);
-    transform: translateY(-1px);
-}
-/* ENHANCED STAT CARDS */
-
-.stat-box {
-    position: relative;
-    overflow: hidden;
-    transition: transform 0.25s ease,
-                border-color 0.25s ease,
-                background 0.25s ease;
-}
-
-.stat-box:hover {
-    transform: translateY(-4px);
-    border-color: rgba(66, 226, 123, 0.25);
-    background: rgba(255, 255, 255, 0.045);
-}
-
-.stat-icon {
-    width: 32px;
-    height: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 15px;
-    border-radius: 8px;
-    background: rgba(66, 226, 123, 0.08);
-    color: #42e27b;
-    font-size: 14px;
-}
-
-.stat-high .stat-icon {
-    color: #ff6464;
-    background: rgba(255, 100, 100, 0.08);
-}
-
-.stat-medium .stat-icon {
-    color: #ffbd4a;
-    background: rgba(255, 189, 74, 0.08);
-}
-
-.stat-low .stat-icon {
-    color: #42e27b;
-    background: rgba(66, 226, 123, 0.08);
-}
-
-.stat-box h2 {
-    margin: 8px 0 4px;
-}
-
-.stat-box p {
-    margin: 0;
-}
     </style>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
-
 
 <body>
 
     <!-- NAVBAR -->
-
     <header class="navbar">
-
         <div class="logo">
-
             <div class="logo-icon">◈</div>
-
             <div>
                 <h2>Climate Risk</h2>
                 <span>Maharashtra Intelligence</span>
             </div>
-
         </div>
-
-
         <nav class="nav-links">
-
             <a href="index.html">Home</a>
             <a href="dashboard.html" class="active">Dashboard</a>
             <a href="map.html">Risk Map</a>
             <a href="predict.html">Predict</a>
             <a href="reports.html">Reports</a>
-            <a href="#">About</a>
-
         </nav>
-
-
-        <div class="auth-links">
-
-            <a href="login.html">Login</a>
-
-            <a href="register.html" class="signup-btn">
-                Sign Up
-            </a>
-
-        </div>
-
+        <!-- KEEP EMPTY FOR AUTH NAVBAR -->
+        <div class="auth-links"></div>
     </header>
 
-
     <!-- DASHBOARD -->
-
     <main class="dashboard-page">
-
+        
+        <!-- 1. ALERT TICKER -->
+        <div class="alert-ticker">
+            <span>⚠️ ALERT:</span>
+            <marquee scrollamount="5">18 districts are currently in the High-Risk zone. Immediate resource allocation required. Click on any district for detailed analysis.</marquee>
+        </div>
 
         <div class="dashboard-header">
-
             <div>
-
-                <div class="section-label">
-                    CLIMATE INTELLIGENCE
-                </div>
-
-                <h1>
-                    Risk Dashboard
-                </h1>
-
-                <p>
-                    Monitor district-level climate risk
-                    across Maharashtra.
-                </p>
-
+                <div class="section-label">CLIMATE INTELLIGENCE</div>
+                <h1>Risk Dashboard</h1>
+                <p>Monitor district-level climate risk across Maharashtra.</p>
             </div>
-
-
-            <div class="dashboard-date">
-                ● System Updated Today
-            </div>
-
+            <div class="dashboard-date">● System Updated Today</div>
         </div>
 
+        <!-- STATS (CLICKABLE) -->
+        <section class="dashboard-stats">
+            <div class="stat-box" onclick="filterDistricts('All', document.querySelectorAll('.filter-btn')[0])">
+                <span>TOTAL DISTRICTS</span>
+                <h2>36</h2>
+            </div>
+            <div class="stat-box" onclick="filterDistricts('High', document.querySelectorAll('.filter-btn')[1])">
+                <span>HIGH RISK</span>
+                <h2 class="red" id="stat-high">0</h2>
+            </div>
+            <div class="stat-box" onclick="filterDistricts('Medium', document.querySelectorAll('.filter-btn')[2])">
+                <span>MEDIUM RISK</span>
+                <h2 class="yellow" id="stat-med">0</h2>
+            </div>
+            <div class="stat-box" onclick="filterDistricts('Low', document.querySelectorAll('.filter-btn')[3])">
+                <span>LOW RISK</span>
+                <h2 class="green" id="stat-low">0</h2>
+            </div>
+        </section>
 
-     <!-- STATS -->
-<section class="dashboard-stats">
-
-    <div class="stat-box">
-        <span>TOTAL DISTRICTS</span>
-        <h2>36</h2>
-    </div>
-
-    <div class="stat-box">
-        <span>HIGH RISK</span>
-        <h2 class="red">12</h2>
-    </div>
-
-    <div class="stat-box">
-        <span>MEDIUM RISK</span>
-        <h2 class="yellow">15</h2>
-    </div>
-
-    <div class="stat-box">
-        <span>LOW RISK</span>
-        <h2 class="green">9</h2>
-    </div>
-
-</section>
-
-
-
+        <!-- 2. STATE AVERAGES -->
+        <div class="state-metrics">
+            <div class="metric-card">
+                <span>State Avg Max Temp</span>
+                <strong id="avg-temp">-- °C</strong>
+            </div>
+            <div class="metric-card">
+                <span>State Avg Rainfall</span>
+                <strong id="avg-rain">-- mm</strong>
+            </div>
+            <div class="metric-card">
+                <span>State Avg Humidity</span>
+                <strong id="avg-humid">-- %</strong>
+            </div>
+        </div>
 
         <!-- MAIN DASHBOARD -->
-
         <section class="dashboard-main">
-
-
             <!-- DISTRICTS -->
-
             <div class="dashboard-panel">
-
                 <div class="panel-title">
-
-                    <h2>
-                        District Risk Assessment
-                    </h2>
-
-                    <a href="map.html" class="view-map-btn">
-    Open Risk Map →
-</a>
-
+                    <h2>District Risk Assessment</h2>
+                    <a href="map.html" class="view-map-btn">Open Risk Map →</a>
+                </div>
+                
+                <!-- SEARCH & FILTER UPGRADE -->
+                <div class="filter-controls">
+                    <input type="text" id="search-input" class="search-input" placeholder="Search district...">
+                    <button class="filter-btn active" onclick="filterDistricts('All', this)">All</button>
+                    <button class="filter-btn" onclick="filterDistricts('High', this)">High</button>
+                    <button class="filter-btn" onclick="filterDistricts('Medium', this)">Medium</button>
+                    <button class="filter-btn" onclick="filterDistricts('Low', this)">Low</button>
                 </div>
 
-
-               <div class="district-list">
-
-    <div class="district" onclick="showDistrictRisk('Mumbai', 'HIGH')">
-        <div class="district-name">Mumbai</div>
-
-        <div class="risk-bar-small">
-            <span class="bar-red"></span>
-        </div>
-
-        <div class="risk-badge badge-high">HIGH</div>
-    </div>
-
-
-    <div class="district" onclick="showDistrictRisk('Pune', 'MEDIUM')">
-        <div class="district-name">Pune</div>
-
-        <div class="risk-bar-small">
-            <span class="bar-yellow"></span>
-        </div>
-
-        <div class="risk-badge badge-medium">MEDIUM</div>
-    </div>
-
-
-    <div class="district" onclick="showDistrictRisk('Nagpur', 'HIGH')">
-        <div class="district-name">Nagpur</div>
-
-        <div class="risk-bar-small">
-            <span class="bar-red"></span>
-        </div>
-
-        <div class="risk-badge badge-high">HIGH</div>
-    </div>
-
-
-    <div class="district" onclick="showDistrictRisk('Nashik', 'MEDIUM')">
-        <div class="district-name">Nashik</div>
-
-        <div class="risk-bar-small">
-            <span class="bar-yellow"></span>
-        </div>
-
-        <div class="risk-badge badge-medium">MEDIUM</div>
-    </div>
-
-
-    <div class="district" onclick="showDistrictRisk('Ratnagiri', 'LOW')">
-        <div class="district-name">Ratnagiri</div>
-
-        <div class="risk-bar-small">
-            <span class="bar-green"></span>
-        </div>
-
-        <div class="risk-badge badge-low">LOW</div>
-    </div>
-
-</div>
-
-
-            <!-- SUMMARY -->
-
-            <div class="dashboard-panel">
-
-                <div class="panel-title">
-
-                    <h2>
-                        Risk Distribution
-                    </h2>
-
+                <div class="district-list" id="district-container">
+                    <!-- Populated by JS -->
                 </div>
-
-
-               <div class="risk-chart">
-    <canvas id="riskChart"></canvas>
-</div>
             </div>
 
+            <!-- CHARTS -->
+            <div class="dashboard-panel">
+                <div class="panel-title">
+                    <h2>Risk Distribution</h2>
+                </div>
+                <div class="risk-chart">
+                    <canvas id="riskChart"></canvas>
+                </div>
+
+                <!-- 3. TOP 5 BAR CHART -->
+                <div class="panel-title" style="margin-top: 20px; margin-bottom: 15px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 20px;">
+                    <h2>Top 5 High-Risk Districts</h2>
+                </div>
+                <div class="top-chart">
+                    <canvas id="topDistrictsChart"></canvas>
+                </div>
+            </div>
         </section>
         
-
-<div id="districtModal" class="district-modal">
-    <div class="district-modal-content">
-
-        <button class="modal-close" onclick="closeDistrictModal()">
-            ×
-        </button>
-
-        <span class="modal-label">DISTRICT RISK ASSESSMENT</span>
-
-        <h2 id="modalDistrictName">Mumbai</h2>
-
-        <div class="modal-risk">
-            <span id="modalRiskDot"></span>
-
-            <div>
-                <small>Current Risk Level</small>
-                <strong id="modalRiskLevel">HIGH</strong>
+        <!-- MODAL -->
+        <div id="districtModal" class="district-modal">
+            <div class="district-modal-content">
+                <button class="modal-close" onclick="closeDistrictModal()">×</button>
+                <span class="modal-label">DISTRICT RISK ASSESSMENT</span>
+                <h2 id="modalDistrictName">Mumbai</h2>
+                <div class="modal-risk">
+                    <span id="modalRiskDot"></span>
+                    <div>
+                        <small>Current Risk Level</small>
+                        <strong id="modalRiskLevel">HIGH</strong>
+                    </div>
+                </div>
+                <a href="predict.html" class="view-map-btn" style="margin-top: 20px; width: 100%; justify-content: center;">Go to AI Predictor →</a>
             </div>
         </div>
-
-        <div class="modal-info">
-            <div>
-                <span>Assessment Status</span>
-                <strong>Analysed</strong>
-            </div>
-
-            <div>
-                <span>Monitoring</span>
-                <strong>Active</strong>
-            </div>
-        </div>
-
-    </div>
-</div>
     </main>
 
-
     <!-- FOOTER -->
-
     <footer>
-
         <div class="footer-main">
-
             <div>
-
-                <div class="footer-logo">
-                    <span>◈</span>
-                    Climate Risk
-                </div>
-
-                <p>
-                    AI-powered climate risk assessment
-                    for Maharashtra.
-                </p>
-
+                <div class="footer-logo"><span>◈</span> Climate Risk</div>
+                <p>AI-powered climate risk assessment for Maharashtra.</p>
             </div>
-
-
             <div class="footer-links">
-
                 <a href="index.html">Home</a>
                 <a href="dashboard.html">Dashboard</a>
                 <a href="map.html">Risk Map</a>
                 <a href="predict.html">Predict</a>
                 <a href="reports.html">Reports</a>
-
             </div>
-
         </div>
-
-
         <div class="footer-bottom">
-
-            <span>
-                © 2026 Climate Risk Prediction System
-            </span>
-
-            <span>
-                Climate Intelligence Platform
-            </span>
-
+            <span>© 2026 Climate Risk Prediction System</span>
+            <span>Climate Intelligence Platform</span>
         </div>
-
     </footer>
-<script src="js/app.js"></script>
-<script>
-  // ---- Load summary counts ----
-  (async function loadSummary() {
-    const { predictions } = await fetchAllPredictions();
-    const counts = summarize(predictions);
 
-    // Update the 4 stat cards
-    const cards = document.querySelectorAll('.stat-card, .metric-card, [class*="card"]');
-    // Better: target by label text
-    document.querySelectorAll('span').forEach(el => {
-      const t = el.textContent.trim();
-      if (t === "TOTAL DISTRICTS") el.nextElementSibling.textContent = predictions.length;
-      if (t === "HIGH RISK") el.nextElementSibling.textContent = counts.High;
-      if (t === "MEDIUM RISK") el.nextElementSibling.textContent = counts.Medium;
-      if (t === "LOW RISK") el.nextElementSibling.textContent = counts.Low;
-    });
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+    <script src="js/app.js"></script>
+    <script type="module" src="js/auth-navbar.js"></script>
 
-    // ---- Rebuild district list ----
-    const list = document.querySelector('.district-list');
-    if (list) {
-      list.innerHTML = predictions.map(p => `
-        <div class="district" onclick="showDistrictRisk('${p.district}', '${p.risk_category}')">
-          <div class="district-name">${p.district}</div>
-          <span class="risk-badge" style="background:${riskColor(p.risk_category)}22;color:${riskColor(p.risk_category)}">
-            ${p.risk_category.toUpperCase()}
-          </span>
-        </div>`).join('');
-    }
+    <!-- DASHBOARD LOGIC SCRIPT -->
+    <script>
+        let allPredictions = []; 
+        let allStats = []; 
 
-    // ---------- Draw donut chart ----------
-const canvas = document.getElementById('riskChart');
-if (canvas) {
-  window.riskChart = new Chart(canvas, {
-    type: 'doughnut',
-    data: {
-      labels: ['High Risk', 'Medium Risk', 'Low Risk'],
-      datasets: [{
-        data: [counts.High, counts.Medium, counts.Low],
-        backgroundColor: ['#ef4444', '#f59e0b', '#22c55e'],
-        borderWidth: 0,
-        hoverOffset: 8
-      }]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      cutout: '65%',
-      plugins: {
-        legend: {
-          position: 'bottom',
-          labels: {
-            color: '#d5dee7',
-            font: { size: 12 },
-            padding: 16,
-            usePointStyle: true
-          }
-        }
-      }
-    }
-  });
-}
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="js/app.js"></script>
-<script>
-  // ---- Load data and update page ----
-  (async function loadSummary() {
-    const { predictions } = await fetchAllPredictions();
-    const counts = { High: 0, Medium: 0, Low: 0 };
-    predictions.forEach(p => counts[p.risk_category]++);
+        (async function loadSummary() {
+            // Fetch Predictions
+            const res = await fetchAllPredictions();
+            allPredictions = res.predictions;
+            
+            // Fetch Stats for Averages
+            const statsRes = await fetchAllClimateStats();
+            allStats = statsRes.stats || [];
 
-    // Update stat cards
-    document.querySelectorAll('span').forEach(el => {
-      const t = el.textContent.trim();
-      if (t === "TOTAL DISTRICTS") el.nextElementSibling.textContent = predictions.length;
-      if (t === "HIGH RISK")       el.nextElementSibling.textContent = counts.High;
-      if (t === "MEDIUM RISK")     el.nextElementSibling.textContent = counts.Medium;
-      if (t === "LOW RISK")        el.nextElementSibling.textContent = counts.Low;
-    });
+            // 1. Update Stat Cards
+            const counts = { High: 0, Medium: 0, Low: 0 };
+            allPredictions.forEach(p => counts[p.risk_category]++);
 
-    // Build district list
-    const list = document.querySelector('.district-list');
-    if (list) {
-      list.innerHTML = predictions.map(p => `
-        <div class="district" onclick="showDistrictRisk('${p.district}', '${p.risk_category}')">
-          <div class="district-name">${p.district}</div>
-          <span class="risk-badge" style="background:${riskColor(p.risk_category)}22;color:${riskColor(p.risk_category)}">
-            ${p.risk_category.toUpperCase()}
-          </span>
-        </div>`).join('');
-    }
+            document.getElementById('stat-high').textContent = counts.High;
+            document.getElementById('stat-med').textContent = counts.Medium;
+            document.getElementById('stat-low').textContent = counts.Low;
 
-    // Draw donut chart
-    const canvas = document.getElementById('riskChart');
-    if (canvas) {
-      new Chart(canvas, {
-        type: 'doughnut',
-        data: {
-          labels: ['High Risk', 'Medium Risk', 'Low Risk'],
-          datasets: [{
-            data: [counts.High, counts.Medium, counts.Low],
-            backgroundColor: ['#ef4444', '#f59e0b', '#22c55e'],
-            borderWidth: 0,
-            hoverOffset: 8
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          cutout: '65%',
-          plugins: {
-            legend: {
-              position: 'bottom',
-              labels: { color: '#d5dee7', font: { size: 12 }, padding: 16, usePointStyle: true }
+            // 2. Calculate State Averages
+            if (allStats.length > 0) {
+                let tempSum = 0, rainSum = 0, humidSum = 0;
+                allStats.forEach(s => {
+                    tempSum += s.max_temp || 0;
+                    rainSum += s.avg_rain || 0;
+                    humidSum += s.avg_humidity || 0;
+                });
+                document.getElementById('avg-temp').textContent = (tempSum / allStats.length).toFixed(1) + " °C";
+                document.getElementById('avg-rain').textContent = (rainSum / allStats.length).toFixed(1) + " mm";
+                document.getElementById('avg-humid').textContent = (humidSum / allStats.length).toFixed(1) + " %";
             }
-          }
+
+            // 3. Initial Render of District List
+            renderDistrictList(allPredictions);
+
+            // 4. Draw Donut Chart with Percentages
+            const canvas = document.getElementById('riskChart');
+            if (canvas) {
+                new Chart(canvas, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['High', 'Medium', 'Low'],
+                        datasets: [{
+                            data: [counts.High, counts.Medium, counts.Low],
+                            backgroundColor: ['#ef4444', '#f59e0b', '#22c55e'],
+                            borderWidth: 0,
+                            hoverOffset: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true, maintainAspectRatio: false, cutout: '65%',
+                        plugins: {
+                            legend: { position: 'bottom', labels: { color: '#d5dee7', font: { size: 10 }, padding: 10, usePointStyle: true } },
+                            datalabels: {
+                                color: '#ffffff', font: { weight: 'bold', size: 12 },
+                                formatter: (value, ctx) => {
+                                    let sum = 0;
+                                    ctx.chart.data.datasets[0].data.map(d => sum += d);
+                                    return (value * 100 / sum).toFixed(0) + "%";
+                                }
+                            }
+                        }
+                    },
+                    plugins: [ChartDataLabels] 
+                });
+            }
+
+            // 5. Draw Top 5 High-Risk Bar Chart
+            const top5 = allPredictions
+                .filter(p => p.risk_category === 'High')
+                .sort((a, b) => b.confidence - a.confidence)
+                .slice(0, 5);
+            
+            const topCanvas = document.getElementById('topDistrictsChart');
+            if (topCanvas && top5.length > 0) {
+                new Chart(topCanvas, {
+                    type: 'bar',
+                    data: {
+                        labels: top5.map(p => p.district.toUpperCase()),
+                        datasets: [{
+                            label: 'Risk Confidence (%)',
+                            data: top5.map(p => (p.confidence * 100).toFixed(1)),
+                            backgroundColor: top5.map(p => riskColor(p.risk_category)),
+                            borderRadius: 4
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y', 
+                        responsive: true, maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            x: { grid: { display: false }, ticks: { color: '#718394', font: {size: 10} } },
+                            y: { grid: { display: false }, ticks: { color: '#fff', font: {size: 11} } }
+                        }
+                    }
+                });
+            }
+
+        })();
+
+        // Render function
+        function renderDistrictList(data) {
+            const list = document.getElementById('district-container');
+            if (!list) return;
+
+            if(data.length === 0) {
+                list.innerHTML = `<p style="text-align:center; color:#8999a8; font-size:12px; margin-top:20px;">No districts found.</p>`;
+                return;
+            }
+
+            list.innerHTML = data.map(p => `
+                <div class="district" onclick="showDistrictRisk('${p.district}', '${p.risk_category}')">
+                    <div class="district-name">${p.district}</div>
+                    <span class="risk-badge" style="background:${riskColor(p.risk_category)}22;color:${riskColor(p.risk_category)}">
+                        ${p.risk_category.toUpperCase()}
+                    </span>
+                </div>`).join('');
         }
-      });
-    }
-  })();
 
-  // ---- Modal ----
-  function showDistrictRisk(district, risk) {
-    document.getElementById('modalDistrictName').textContent = district;
-    document.getElementById('modalRiskLevel').textContent = risk.toUpperCase();
-    document.getElementById('modalRiskDot').style.background = riskColor(risk);
-    document.getElementById('districtModal').classList.add('active');
-  }
+        // Filtering Logic
+        let currentFilter = 'All';
+        let searchQuery = '';
 
-  function closeDistrictModal() {
-    document.getElementById('districtModal').classList.remove('active');
-  }
-</script>
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            searchQuery = e.target.value.toLowerCase();
+            applyFilters();
+        });
+
+        function filterDistricts(risk, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            if(btn) btn.classList.add('active');
+            
+            currentFilter = risk;
+            applyFilters();
+        }
+
+        function applyFilters() {
+            let filtered = allPredictions;
+            if (currentFilter !== 'All') {
+                filtered = filtered.filter(p => p.risk_category === currentFilter);
+            }
+            if (searchQuery) {
+                filtered = filtered.filter(p => p.district.toLowerCase().includes(searchQuery));
+            }
+            renderDistrictList(filtered); // Typo fixed here
+        }
+
+        // Modal Logic
+        function showDistrictRisk(district, risk) {
+            document.getElementById('modalDistrictName').textContent = district;
+            document.getElementById('modalRiskLevel').textContent = risk.toUpperCase();
+            document.getElementById('modalRiskDot').style.background = riskColor(risk);
+            document.getElementById('districtModal').classList.add('active');
+        }
+
+        function closeDistrictModal() {
+            document.getElementById('districtModal').classList.remove('active');
+        }
+    </script>
 </body>
-
 </html>

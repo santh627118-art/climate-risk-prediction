@@ -9,14 +9,10 @@
 
     <link rel="stylesheet" href="css/style.css">
 
-    <!-- Leaflet -->
-    <link
-        rel="stylesheet"
-        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-    />
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
     <style>
-
         .map-page {
             padding: 55px 8%;
             background: #06111f;
@@ -37,6 +33,30 @@
             font-size: 13px;
         }
 
+        /* SEARCH BAR */
+        .map-search-container {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .map-search-input {
+            flex: 1;
+            padding: 12px 15px;
+            background: #0c1b2b;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            color: white;
+            font-size: 13px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .map-search-input:focus {
+            border-color: #42e27b;
+            box-shadow: 0 0 10px rgba(66, 226, 123, 0.1);
+        }
+
         .map-layout {
             display: grid;
             grid-template-columns: 1fr 260px;
@@ -44,7 +64,7 @@
         }
 
         .map-box {
-            height: 570px;
+            height: 600px;
             border-radius: 12px;
             overflow: hidden;
             border: 1px solid rgba(255,255,255,0.08);
@@ -52,18 +72,19 @@
             position: relative;
         }
 
-       
         #riskMap {
-  height: 600px;
-  width: 100%;
-  border-radius: 10px;
-  z-index: 1;
-}
+            height: 600px;
+            width: 100%;
+            border-radius: 10px;
+            z-index: 1;
+        }
+
         .map-controls {
             background: #0c1b2b;
             border: 1px solid rgba(255,255,255,0.08);
             border-radius: 10px;
             padding: 24px;
+            height: fit-content;
         }
 
         .map-controls h2 {
@@ -84,10 +105,12 @@
             border: 1px solid rgba(255,255,255,0.06);
             margin-bottom: 10px;
             cursor: pointer;
+            transition: 0.2s;
         }
 
         .map-filter:hover {
             border-color: rgba(66,226,123,0.4);
+            background: rgba(66,226,123,0.05);
         }
 
         .filter-dot {
@@ -98,17 +121,9 @@
             margin-right: 8px;
         }
 
-        .filter-high {
-            background: #ff6464;
-        }
-
-        .filter-medium {
-            background: #ffbd4a;
-        }
-
-        .filter-low {
-            background: #42e27b;
-        }
+        .filter-high { background: #ff6464; }
+        .filter-medium { background: #ffbd4a; }
+        .filter-low { background: #42e27b; }
 
         .filter-text {
             color: #bdc9d3;
@@ -134,7 +149,6 @@
         }
 
         /* Leaflet styling */
-
         .leaflet-container {
             background: #0a1d2c;
             font-family: Arial, sans-serif;
@@ -150,392 +164,275 @@
         .leaflet-popup-tip {
             background: #0c1b2b;
             color: white;
+            border: 1px solid rgba(66, 226, 123, 0.3);
         }
 
         .leaflet-popup-content {
             font-size: 12px;
+            margin: 15px;
         }
+
+        /* DETAILED POPUP STYLES */
+        .district-popup { min-width: 200px; }
+        .popup-label { color: #42e27b; font-size: 8px; letter-spacing: 1.5px; margin-bottom: 5px; }
+        .district-popup h3 { margin: 0 0 12px; font-size: 17px; color: #ffffff; }
+        .popup-risk { display: flex; align-items: center; gap: 7px; font-size: 11px; color: #bdc9d3; font-weight: bold; }
+        .popup-stats { margin-top: 10px; font-size: 11px; color: #8999a8; display: flex; flex-direction: column; gap: 4px; }
+        .popup-stats b { color: white; }
 
         @media (max-width: 900px) {
-
-            .map-layout {
-                grid-template-columns: 1fr;
-            }
-
-            .map-controls {
-                order: -1;
-            }
-
-            .map-box {
-                height: 500px;
-            }
+            .map-layout { grid-template-columns: 1fr; }
+            .map-controls { order: -1; }
+            .map-box { height: 500px; }
+            #riskMap { height: 500px; }
         }
-.district-popup {
-    min-width: 170px;
-    padding: 5px;
-}
-
-.popup-label {
-    color: #42e27b;
-    font-size: 8px;
-    letter-spacing: 1.5px;
-    margin-bottom: 5px;
-}
-
-.district-popup h3 {
-    margin: 0 0 12px;
-    font-size: 17px;
-    color: #ffffff;
-}
-
-.popup-risk {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 11px;
-    color: #bdc9d3;
-}
-
-.popup-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    display: inline-block;
-}
-
-.high-dot {
-    background: #ef4444;
-}
-
-.medium-dot {
-    background: #f59e0b;
-}
-
-.low-dot {
-    background: #22c55e;
-}
-
-.popup-note {
-    margin-top: 10px;
-    padding-top: 8px;
-    border-top: 1px solid rgba(255,255,255,0.08);
-    color: #718394;
-    font-size: 9px;
-}
     </style>
-<link
-    rel="stylesheet"
-    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-/>
-
-<script
-    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
-</script>
 </head>
 
-
 <body>
-
     <!-- NAVBAR -->
-
     <header class="navbar">
-
         <div class="logo">
-
             <div class="logo-icon">◈</div>
-
             <div>
                 <h2>Climate Risk</h2>
                 <span>Maharashtra Intelligence</span>
             </div>
-
         </div>
-
-
         <nav class="nav-links">
-
             <a href="index.html">Home</a>
             <a href="dashboard.html">Dashboard</a>
             <a href="map.html" class="active">Risk Map</a>
             <a href="predict.html">Predict</a>
             <a href="reports.html">Reports</a>
-            <a href="#">About</a>
-
         </nav>
-
-
-        <div class="auth-links">
-
-            <a href="login.html">Login</a>
-
-            <a href="register.html" class="signup-btn">
-                Sign Up
-            </a>
-
-        </div>
-
+        <!-- KEEP THIS EMPTY -->
+        <div class="auth-links"></div>
     </header>
 
-
     <!-- MAP PAGE -->
-
     <main class="map-page">
-
         <div class="map-page-header">
-
-            <div class="section-label">
-                GEOSPATIAL INTELLIGENCE
-            </div>
-
-            <h1>
-                Maharashtra Risk Map
-            </h1>
-
-            <p>
-                Explore district-wise climate risk
-                through an interactive map.
-            </p>
-
+            <div class="section-label">GEOSPATIAL INTELLIGENCE</div>
+            <h1>Maharashtra Risk Map</h1>
+            <p>Explore district-wise climate risk through an interactive map.</p>
         </div>
 
+        <!-- SEARCH BAR -->
+        <div class="map-search-container">
+            <input type="text" id="district-search" class="map-search-input" placeholder="Search for a district (e.g., Pune, Nagpur)...">
+        </div>
 
         <section class="map-layout">
-
-
             <!-- MAP -->
-
             <div class="map-box">
-
                 <div id="riskMap"></div>
-
             </div>
-
 
             <!-- CONTROLS -->
-
             <aside class="map-controls">
-<div class="risk-legend">
-    <div class="legend-item">
-        <span class="legend-color low-risk"></span>
-        <span>Low Risk</span>
-    </div>
-
-    <div class="legend-item">
-        <span class="legend-color medium-risk"></span>
-        <span>Medium Risk</span>
-    </div>
-
-    <div class="legend-item">
-        <span class="legend-color high-risk"></span>
-        <span>High Risk</span>
-    </div>
-</div>
                 <h2>Risk Levels</h2>
+                <p>Select a risk category to isolate affected districts.</p>
 
-                <p>
-                    Select a risk category to analyse
-                    affected districts.
-                </p>
-
-
-               <div class="map-filter" onclick="filterRisk('high')">
-    <span class="filter-dot filter-high"></span>
-    <span class="filter-text">
-        High Risk
-    </span>
-</div>
-
-<div class="map-filter" onclick="filterRisk('medium')">
-    <span class="filter-dot filter-medium"></span>
-    <span class="filter-text">
-        Medium Risk
-    </span>
-</div>
-
-<div class="map-filter" onclick="filterRisk('low')">
-    <span class="filter-dot filter-low"></span>
-    <span class="filter-text">
-        Low Risk
-    </span>
-</div>
-
-<div class="map-filter" onclick="showAllRisks()">
-    <span class="filter-dot" style="background:#9aa7b5;"></span>
-    <span class="filter-text">
-        Show All
-    </span>
-</div>
-
-
-                <div class="map-info">
-
-                    <span>
-                        DISTRICTS ANALYSED
-                    </span>
-
-                    <strong>
-                        36
-                    </strong>
-
+                <div class="map-filter" onclick="filterMap('High')">
+                    <span class="filter-dot filter-high"></span>
+                    <span class="filter-text">High Risk</span>
                 </div>
 
-
-                <div class="map-info">
-
-                    <span>
-                        LAST UPDATED
-                    </span>
-
-                    <strong style="font-size:16px;">
-                        Today
-                    </strong>
-
+                <div class="map-filter" onclick="filterMap('Medium')">
+                    <span class="filter-dot filter-medium"></span>
+                    <span class="filter-text">Medium Risk</span>
                 </div>
 
+                <div class="map-filter" onclick="filterMap('Low')">
+                    <span class="filter-dot filter-low"></span>
+                    <span class="filter-text">Low Risk</span>
+                </div>
+
+                <div class="map-filter" onclick="filterMap('All')">
+                    <span class="filter-dot" style="background:#9aa7b5;"></span>
+                    <span class="filter-text">Show All</span>
+                </div>
+
+                <div class="map-info">
+                    <span>DISTRICTS ANALYSED</span>
+                    <strong>36</strong>
+                </div>
+
+                <div class="map-info">
+                    <span>LAST UPDATED</span>
+                    <strong style="font-size:16px;">Today</strong>
+                </div>
             </aside>
-
         </section>
-
     </main>
 
-
     <!-- FOOTER -->
-
     <footer>
-
         <div class="footer-main">
-
             <div>
-
-                <div class="footer-logo">
-                    <span>◈</span>
-                    Climate Risk
-                </div>
-
-                <p>
-                    AI-powered climate risk assessment
-                    for Maharashtra.
-                </p>
-
+                <div class="footer-logo"><span>◈</span> Climate Risk</div>
+                <p>AI-powered climate risk assessment for Maharashtra.</p>
             </div>
-
-
             <div class="footer-links">
-
                 <a href="index.html">Home</a>
                 <a href="dashboard.html">Dashboard</a>
                 <a href="map.html">Risk Map</a>
                 <a href="predict.html">Predict</a>
                 <a href="reports.html">Reports</a>
-
             </div>
-
         </div>
-
-
         <div class="footer-bottom">
-
-            <span>
-                © 2026 Climate Risk Prediction System
-            </span>
-
-            <span>
-                Climate Intelligence Platform
-            </span>
-
+            <span>© 2026 Climate Risk Prediction System</span>
+            <span>Climate Intelligence Platform</span>
         </div>
-
     </footer>
 
+    <!-- 1. LEAFLET JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- 2. APP.JS -->
+    <script src="js/app.js"></script>
 
-   <script src="js/app.js"></script>
-   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- 3. AUTH NAVBAR -->
+    <script type="module" src="js/auth-navbar.js"></script>
 
-<script>
-  // 1. Create the map
-  const map = L.map('riskMap').setView([19.75, 75.71], 7);
+    <!-- 4. MAP LOGIC -->
+    <script>
+        const map = L.map('riskMap').setView([19.75, 75.71], 7);
 
-  // 2. Base tile layer
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 12,
-    attribution: '© OpenStreetMap'
-  }).addTo(map);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 12,
+            attribution: '© OpenStreetMap'
+        }).addTo(map);
 
-  // 3. GeoJSON → API name mapping
-  const geojsonToApi = {
-    "Ahmadnagar":     "Ahmednagar",
-    "Bid":            "Beed",
-    "Buldana":        "Buldhana",
-    "Gondiya":        "Gondia",
-    "Raigarh":        "Raigad",
-    "Mumbai":         "Mumbaicity",
-    "Mumbai Suburban":"Mumbaisuburban",
-    "Palghar":        "Palghar"
-  };
-
-  // 4. Risk → color mapping
-  function riskColor(cat) {
-    if (cat === "High")   return "#ef4444";
-    if (cat === "Medium") return "#f59e0b";
-    if (cat === "Low")    return "#22c55e";
-    return "#6b7280";   // grey for "No Data"
-  }
-
-  // 5. Load predictions, then GeoJSON
-  (async function buildMap() {
-    // Fetch predictions from backend
-    const { predictions } = await fetchAllPredictions();
-
-    // Build a lookup: { "Pune": {risk_category: "Medium", confidence: 0.81}, ... }
-    const riskByDistrict = {};
-    predictions.forEach(p => {
-      riskByDistrict[p.district] = p;
-    });
-
-    // Fetch GeoJSON
-    const geojson = await (await fetch('assets/data/maharashtra_districts.geojson')).json();
-
-    // Draw
-    L.geoJSON(geojson, {
-      style: (feature) => {
-        const gjName = feature.properties.dtname;
-        const apiName = geojsonToApi[gjName] || gjName;
-        const pred = riskByDistrict[apiName];
-
-        return {
-          color: "#0b1a2b",
-          weight: 1,
-          fillColor: pred ? riskColor(pred.risk_category) : "#6b7280",
-          fillOpacity: 0.7
+        const geojsonToApi = {
+            "Ahmadnagar": "Ahmednagar",
+            "Bid": "Beed",
+            "Buldana": "Buldhana",
+            "Gondiya": "Gondia",
+            "Raigarh": "Raigad",
+            "Mumbai": "Mumbai", 
+            "Mumbai Suburban": "Mumbaisuburban",
+            "Palghar": "Palghar"
         };
-      },
 
-      onEachFeature: (feature, layer) => {
-        const gjName = feature.properties.dtname;
-        const apiName = geojsonToApi[gjName] || gjName;
-        const pred = riskByDistrict[apiName];
+        function riskColor(cat) {
+            if (cat === "High")   return "#ef4444";
+            if (cat === "Medium") return "#f59e0b";
+            if (cat === "Low")    return "#22c55e";
+            return "#6b7280"; 
+        }
 
-        const riskLabel = pred ? pred.risk_category : "No Data";
-        const conf      = pred ? (pred.confidence * 100).toFixed(1) + "%" : "—";
-        const color     = riskColor(riskLabel);
+        let geojsonLayer;
+        let globalStats = {};
 
-        layer.bindPopup(`
-          <div style="font-family:Inter,sans-serif;min-width:180px;">
-            <strong style="font-size:15px;">${gjName}</strong><br>
-            <span style="color:${color};font-weight:600;">${riskLabel.toUpperCase()} RISK</span><br>
-            <small>Confidence: ${conf}</small>
-          </div>
-        `);
+        (async function buildMap() {
+            const { predictions } = await fetchAllPredictions();
+            const { stats } = await fetchAllClimateStats();
 
-        layer.on('mouseover', () => layer.setStyle({ fillOpacity: 0.9, weight: 2 }));
-        layer.on('mouseout',  () => layer.setStyle({ fillOpacity: 0.7, weight: 1 }));
-      }
-    }).addTo(map);
+            const riskByDistrict = {};
+            predictions.forEach(p => { riskByDistrict[p.district] = p; });
+            stats.forEach(s => { globalStats[s.district] = s; });
 
-    console.log("✅ Map rendered with live predictions");
-  })();
-</script>
+            const geojson = await (await fetch('assets/data/maharashtra_districts.geojson')).json();
 
+            geojsonLayer = L.geoJSON(geojson, {
+                style: (feature) => {
+                    const gjName = feature.properties.dtname;
+                    const apiName = geojsonToApi[gjName] || gjName;
+                    const pred = riskByDistrict[apiName];
+
+                    return {
+                        color: "#0b1a2b",
+                        weight: 1,
+                        fillColor: pred ? riskColor(pred.risk_category) : "#6b7280",
+                        fillOpacity: 0.75
+                    };
+                },
+                onEachFeature: (feature, layer) => {
+                    const gjName = feature.properties.dtname;
+                    const apiName = geojsonToApi[gjName] || gjName;
+                    const pred = riskByDistrict[apiName];
+                    const data = globalStats[apiName];
+
+                    let riskLabel = pred ? pred.risk_category : "No Data";
+                    let popupRiskText = "";
+                    
+                    if (pred) {
+                        const conf = (pred.confidence * 100).toFixed(1) + "%";
+                        const color = riskColor(riskLabel);
+                        popupRiskText = `
+                            <div class="popup-risk">
+                                <span class="popup-dot" style="background:${color};"></span>
+                                ${riskLabel.toUpperCase()} RISK (${conf})
+                            </div>`;
+                    } else {
+                        popupRiskText = `
+                            <div class="popup-risk" style="color: #8999a8;">
+                                DATA UNAVAILABLE (Formed after 2011)
+                            </div>`;
+                    }
+
+                    let statsHtml = "";
+                    if (data) {
+                        statsHtml = `
+                            <div class="popup-stats">
+                                <span>Max Temp: <b>${data.max_temp.toFixed(1)}°C</b></span>
+                                <span>Rainfall: <b>${data.avg_rain.toFixed(2)} mm</b></span>
+                            </div>`;
+                    }
+
+                    layer.bindPopup(`
+                        <div class="district-popup">
+                            <div class="popup-label">DISTRICT ASSESSMENT</div>
+                            <h3>${gjName}</h3>
+                            ${popupRiskText}
+                            ${statsHtml}
+                        </div>
+                    `);
+
+                    layer.riskCategory = riskLabel;
+
+                    layer.on('mouseover', () => layer.setStyle({ fillOpacity: 0.95, weight: 2, color: "#42e27b" }));
+                    layer.on('mouseout',  () => layer.setStyle({ fillOpacity: 0.75, weight: 1, color: "#0b1a2b" }));
+                }
+            }).addTo(map);
+        })();
+
+        function filterMap(riskLevel) {
+            if (!geojsonLayer) return;
+
+            geojsonLayer.eachLayer((layer) => {
+                const layerRisk = layer.riskCategory;
+                let isMatch = false;
+                
+                if (riskLevel === 'All') {
+                    isMatch = true;
+                } else if (riskLevel === layerRisk) {
+                    isMatch = true;
+                }
+
+                if (isMatch) {
+                    layer.setStyle({ fillOpacity: 0.75, fillColor: riskColor(layerRisk) });
+                } else {
+                    layer.setStyle({ fillOpacity: 0.05, fillColor: "#6b7280" });
+                }
+            });
+        }
+
+        document.getElementById('district-search').addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            if (!geojsonLayer) return;
+
+            geojsonLayer.eachLayer((layer) => {
+                const gjName = layer.feature.properties.dtname;
+                if (gjName.toLowerCase().includes(query) && query.length > 2) {
+                    map.fitBounds(layer.getBounds(), { maxZoom: 9 });
+                    layer.openPopup();
+                }
+            });
+        });
+    </script>
 </body>
-
 </html>

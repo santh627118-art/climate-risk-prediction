@@ -1,120 +1,150 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Login | Climate Risk</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Climate Risk</title>
 
-<link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css">
 
-<style>
+    <style>
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #06111f;
+            padding: 40px;
+        }
 
-.auth-page{
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    background:#06111f;
-    padding:40px;
-}
+        .auth-card {
+            width: 420px;
+            background: linear-gradient(145deg, #102438, #091725);
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 12px;
+            padding: 35px;
+        }
 
-.auth-card{
-    width:420px;
-    background:linear-gradient(145deg,#102438,#091725);
-    border:1px solid rgba(255,255,255,.08);
-    border-radius:12px;
-    padding:35px;
-}
+        .auth-card h1 {
+            margin-bottom: 8px;
+        }
 
-.auth-card h1{
-    margin-bottom:8px;
-}
+        .auth-card p {
+            color: #8999a8;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
 
-.auth-card p{
-    color:#8999a8;
-    font-size:13px;
-    margin-bottom:25px;
-}
+        .form-group {
+            margin-bottom: 18px;
+        }
 
-.form-group{
-    margin-bottom:18px;
-}
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 12px;
+        }
 
-.form-group label{
-    display:block;
-    margin-bottom:7px;
-    font-size:12px;
-}
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            background: #071522;
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 6px;
+            color: white;
+            outline: none;
+        }
 
-.form-group input{
-    width:100%;
-    padding:12px;
-    background:#071522;
-    border:1px solid rgba(255,255,255,.08);
-    border-radius:6px;
-    color:white;
-}
+        .form-group input:focus {
+            border-color: #42e27b;
+        }
 
-.auth-btn{
-    width:100%;
-    padding:13px;
-    border:none;
-    border-radius:6px;
-    background:#42e27b;
-    font-weight:700;
-    cursor:pointer;
-    margin-top:10px;
-}
+        .auth-btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 6px;
+            background: #42e27b;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.2s;
+        }
+        
+        .auth-btn:hover {
+            box-shadow: 0 8px 25px rgba(66,226,123,0.18);
+        }
 
-.auth-link{
-    text-align:center;
-    margin-top:20px;
-    font-size:12px;
-}
+        .auth-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #8999a8;
+        }
 
-.auth-link a{
-    color:#42e27b;
-}
-
-</style>
+        .auth-link a {
+            color: #42e27b;
+            text-decoration: none;
+        }
+    </style>
 </head>
 
 <body>
 
-<div class="auth-page">
+    <div class="auth-page">
+        <div class="auth-card">
+            <h1>Welcome Back</h1>
+            <p>Sign in to access the Climate Risk platform.</p>
 
-<div class="auth-card">
+            <!-- FIXED: Added the id="loginForm" -->
+            <form id="loginForm">
 
-<h1>Welcome Back</h1>
+                <div class="form-group">
+                    <label>Email</label>
+                    <!-- FIXED: Added id="email" -->
+                    <input type="email" id="email" placeholder="Enter email" required>
+                </div>
 
-<p>Sign in to access the Climate Risk platform.</p>
+                <div class="form-group">
+                    <label>Password</label>
+                    <!-- FIXED: Added id="password" -->
+                    <input type="password" id="password" placeholder="Enter password" required>
+                </div>
 
-<form>
+                <button type="submit" class="auth-btn">
+                    Login →
+                </button>
 
-<div class="form-group">
-<label>Email</label>
-<input type="email" placeholder="Enter email">
-</div>
+            </form>
 
-<div class="form-group">
-<label>Password</label>
-<input type="password" placeholder="Enter password">
-</div>
+            <div class="auth-link">
+                Don't have an account? <a href="register.html">Register</a>
+            </div>
+        </div>
+    </div>
 
-<button class="auth-btn">
-Login
-</button>
+    <!-- FIREBASE LOGIN SCRIPT -->
+    <script type="module">
+        import { auth, signInWithEmailAndPassword } from './js/firebase.js';
 
-</form>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
 
-<div class="auth-link">
-Don't have an account?
-<a href="register.html">Register</a>
-</div>
-
-</div>
-
-</div>
-
+            try {
+                // Attempt to log in
+                await signInWithEmailAndPassword(auth, email, password);
+                
+                alert("Login successful! Welcome back.");
+                window.location.href = "dashboard.html"; // Redirect to dashboard
+                
+            } catch (error) {
+                // If login fails
+                alert("Login Error: " + error.message);
+            }
+        });
+    </script>
 </body>
 </html>

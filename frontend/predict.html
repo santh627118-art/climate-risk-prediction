@@ -10,7 +10,6 @@
     <link rel="stylesheet" href="css/style.css">
 
     <style>
-
         .predict-page {
             padding: 55px 8%;
             min-height: calc(100vh - 78px);
@@ -92,6 +91,7 @@
             font-weight: 700;
             cursor: pointer;
             margin-top: 8px;
+            transition: 0.2s;
         }
 
         .predict-btn:hover {
@@ -101,10 +101,11 @@
         .result-card {
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: flex-start;
             align-items: center;
             text-align: center;
-            min-height: 430px;
+            min-height: 500px;
+            padding: 40px 30px;
         }
 
         .result-circle {
@@ -116,14 +117,15 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            box-shadow:
-                0 0 50px rgba(66,226,123,0.12);
+            box-shadow: 0 0 50px rgba(66,226,123,0.12);
             margin-bottom: 25px;
+            transition: border-color 0.3s ease;
         }
 
         .result-circle strong {
             font-size: 40px;
             color: #42e27b;
+            transition: color 0.3s ease;
         }
 
         .result-circle span {
@@ -135,386 +137,335 @@
             margin-bottom: 7px;
         }
 
-        .result-card > p {
-            color: #8999a8;
-            font-size: 12px;
-            max-width: 400px;
-        }
-
         .risk-result {
-            margin-top: 20px;
-            padding: 7px 18px;
-            border-radius: 20px;
+            margin-top: 15px;
+            padding: 8px 24px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            display: inline-block;
+            transition: all 0.3s ease;
             background: rgba(66,226,123,0.1);
             color: #42e27b;
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 1px;
         }
 
-        .result-note {
+        /* --- Analysis Box --- */
+        #ai-analysis {
+            text-align: left; 
+            display: none; 
+            background: linear-gradient(145deg, #0a1826, #06111f);
+            border: 1px solid rgba(66,226,123,0.2);
+            padding: 20px; 
+            border-radius: 12px; 
             margin-top: 25px;
-            padding-top: 20px;
-            border-top: 1px solid rgba(255,255,255,0.08);
-            color: #617282;
-            font-size: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
             width: 100%;
+            box-sizing: border-box;
+        }
+
+        #ai-analysis h4 {
+            color: #42e27b; 
+            margin-bottom: 8px; 
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        #ai-analysis p {
+            color: #cbd5e1; 
+            font-size: 13px; 
+            line-height: 1.5;
+            margin-bottom: 20px; 
+        }
+
+        #measures-list {
+            color: #cbd5e1; 
+            font-size: 13px; 
+            line-height: 1.6;
+            padding-left: 20px; 
+            margin: 0;
+        }
+
+        #measures-list li {
+            margin-bottom: 8px;
         }
 
         @media (max-width: 850px) {
-
-            .predict-layout {
-                grid-template-columns: 1fr;
-            }
-
+            .predict-layout { grid-template-columns: 1fr; }
         }
-
     </style>
-
 </head>
 
-
 <body>
-
     <!-- NAVBAR -->
-
     <header class="navbar">
-
         <div class="logo">
-
             <div class="logo-icon">◈</div>
-
             <div>
                 <h2>Climate Risk</h2>
                 <span>Maharashtra Intelligence</span>
             </div>
-
         </div>
-
-
         <nav class="nav-links">
-
             <a href="index.html">Home</a>
             <a href="dashboard.html">Dashboard</a>
             <a href="map.html">Risk Map</a>
             <a href="predict.html" class="active">Predict</a>
             <a href="reports.html">Reports</a>
-            <a href="#">About</a>
-
         </nav>
-
-
-        <div class="auth-links">
-
-            <a href="login.html">Login</a>
-
-            <a href="register.html" class="signup-btn">
-                Sign Up
-            </a>
-
-        </div>
-
+        <!-- KEEP THIS EMPTY -->
+        <div class="auth-links"></div>
     </header>
 
-
     <!-- PREDICTION PAGE -->
-
     <main class="predict-page">
-
         <div class="predict-header">
-
-            <div class="section-label">
-                AI RISK PREDICTION
-            </div>
-
-            <h1>
-                Predict Climate Risk
-            </h1>
-
-            <p>
-                Select a district and provide climate indicators
-                to generate a risk assessment.
-            </p>
-
+            <div class="section-label">AI RISK PREDICTION</div>
+            <h1>Predict Climate Risk</h1>
+            <p>Select a district to run the XGBoost AI model on its historical climate data.</p>
         </div>
 
-
         <section class="predict-layout">
-
-
             <!-- INPUT -->
-
             <div class="predict-card">
-
-                <h2>
-                    Prediction Inputs
-                </h2>
-
-                <p>
-                    Enter the required climate information.
-                </p>
-
+                <h2>Prediction Inputs</h2>
+                <p>Enter the required climate information.</p>
 
                 <form id="predictionForm">
-
                     <div class="form-group">
-
-                        <label>
-                            SELECT DISTRICT
-                        </label>
-
+                        <label>SELECT DISTRICT</label>
                         <select id="district">
-
-                            <option value="">
-                                Choose district
-                            </option>
-
-                            <option>Mumbai</option>
-                            <option>Pune</option>
-                            <option>Nagpur</option>
-                            <option>Nashik</option>
-                            <option>Ratnagiri</option>
-                            <option>Kolhapur</option>
-                            <option>Thane</option>
-                            <option>Solapur</option>
-
+                            <option value="">Choose district</option>
                         </select>
-
                     </div>
-
 
                     <div class="form-group">
-
-                        <label>
-                            RAINFALL (mm)
-                        </label>
-
-                        <input
-                            type="number"
-                            id="rainfall"
-                            placeholder="Enter rainfall"
-                        step="any">
-
+                        <label>AVG RAINFALL (mm/day)</label>
+                        <input type="number" id="rainfall" placeholder="Auto-filled from DB" step="any" readonly style="opacity: 0.7;">
                     </div>
-
 
                     <div class="form-group">
-
-                        <label>
-                            TEMPERATURE (°C)
-                        </label>
-
-                        <input
-                            type="number"
-                            id="temperature"
-                            placeholder="Enter temperature" step="any"
-                        >
-
+                        <label>AVG TEMPERATURE (°C)</label>
+                        <input type="number" id="temperature" placeholder="Auto-filled from DB" step="any" readonly style="opacity: 0.7;">
                     </div>
 
-
-                    <div class="form-group">
-
-                        <label>
-                            POPULATION DENSITY
-                        </label>
-
-                        <input
-                            type="number"
-                            id="population"
-                            placeholder="Enter population density"
-                            step="any"
-                        >
-
-                    </div>
-
-
-                    <button
-                        type="submit"
-                        class="predict-btn"
-                    >
-                        Generate Risk Prediction →
+                    <button type="submit" class="predict-btn">
+                        Generate AI Risk Prediction →
                     </button>
-
                 </form>
-
             </div>
 
-
             <!-- RESULT -->
-
             <div class="predict-card result-card">
-
                 <div class="result-circle">
-
-                    <strong id="riskScore">
-                        --
-                    </strong>
-
-                    <span>
-                        RISK SCORE
-                    </span>
-
+                    <strong id="riskScore">--</strong>
+                    <span>RISK SCORE</span>
                 </div>
 
-
-                <h2 id="riskTitle">
-                    Awaiting Prediction
-                </h2>
-
+                <h2 id="riskTitle">Awaiting Prediction</h2>
+                
+                <!-- BASELINE TEXT -->
+                <p id="districtBaseline" style="color: #8999a8; font-size: 11px; margin-bottom: 15px; display: none;"></p>
 
                 <p id="riskDescription">
-                    Enter the required information and
-                    generate a climate risk assessment.
+                    Select a district and click generate to see the AI prediction.
                 </p>
 
-
-                <div
-                    class="risk-result"
-                    id="riskLevel"
-                >
+                <div class="risk-result" id="riskLevel">
                     NO RESULT
                 </div>
 
-
-                <div class="result-note">
-
-                    Prediction results will be generated
-                    using the climate risk assessment model.
-
+                <div class="result-note" id="ai-analysis">
+                    <h4>🔍 Why this Risk?</h4>
+                    <p id="reason-text">...</p>
+                    
+                    <h4>🏛️ Recommended Government Measures</h4>
+                    <ul id="measures-list"></ul>
                 </div>
-
             </div>
-
         </section>
-
     </main>
 
-
     <!-- FOOTER -->
-
     <footer>
-
         <div class="footer-main">
-
             <div>
-
-                <div class="footer-logo">
-                    <span>◈</span>
-                    Climate Risk
-                </div>
-
-                <p>
-                    AI-powered climate risk assessment
-                    for Maharashtra.
-                </p>
-
+                <div class="footer-logo"><span>◈</span> Climate Risk</div>
+                <p>AI-powered climate risk assessment for Maharashtra.</p>
             </div>
-
-
             <div class="footer-links">
-
                 <a href="index.html">Home</a>
                 <a href="dashboard.html">Dashboard</a>
                 <a href="map.html">Risk Map</a>
                 <a href="predict.html">Predict</a>
                 <a href="reports.html">Reports</a>
-
             </div>
-
         </div>
-
-
         <div class="footer-bottom">
-
-            <span>
-                © 2026 Climate Risk Prediction System
-            </span>
-
-            <span>
-                Climate Intelligence Platform
-            </span>
-
+            <span>© 2026 Climate Risk Prediction System</span>
+            <span>Climate Intelligence Platform</span>
         </div>
-
     </footer>
 
-<script src="js/app.js"></script>
-<script>
-  // ---------- Populate district dropdown ----------
-  (async function loadDistricts() {
-    const select = document.getElementById("district");
-    const { districts } = await fetchDistricts();
-    select.innerHTML = '<option value="">Choose district</option>' +
-      districts.map(d => `<option value="${d}">${d}</option>`).join('');
-  })();
+    <script src="js/app.js"></script>
+    <script type="module" src="js/auth-navbar.js"></script>
 
-  // ---------- Auto-fill climate fields when district is selected ----------
-  document.getElementById("district").addEventListener("change", async (e) => {
-    const name = e.target.value;
-    if (!name) return;
-    const stats = await fetchDistrictStats(name);
-    if (!stats) return;
-    document.getElementById("rainfall").value    = stats.avg_rain;
-    document.getElementById("temperature").value = stats.avg_temp;
-    // population not in our stats — leave as is
-  });
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const districtSelect = document.getElementById("district");
+            const form = document.getElementById("predictionForm");
 
-  // ---------- Handle form submit ----------
-  document.getElementById("predictionForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
+            // 1. Populate districts
+            (async function loadDistricts() {
+                try {
+                    const response = await fetchDistricts();
+                    districtSelect.innerHTML = '<option value="">Choose district</option>';
+                    response.districts.forEach(d => {
+                        const option = document.createElement("option");
+                        option.value = d;
+                        option.textContent = d;
+                        districtSelect.appendChild(option);
+                    });
+                } catch (error) {
+                    console.error("Error loading districts:", error);
+                }
+            })();
 
-    const district    = document.getElementById("district").value;
-    const rainfall    = parseFloat(document.getElementById("rainfall").value);
-    const temperature = parseFloat(document.getElementById("temperature").value);
+            // 2. Auto-fill climate data
+            districtSelect.addEventListener("change", async (e) => {
+                const name = e.target.value;
+                if (!name) return;
+                
+                try {
+                    const stats = await fetchDistrictStats(name);
+                    if (!stats) return;
+                    // Fill the read-only inputs
+                    document.getElementById("rainfall").value = stats.avg_rain;
+                    document.getElementById("temperature").value = stats.avg_temp;
+                } catch (error) {
+                    console.error("Error fetching stats:", error);
+                }
+            });
 
-    if (!district) { alert("Please select a district"); return; }
+            // 3. Submit and Predict
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
 
-    const stats = await fetchDistrictStats(district);
-    if (!stats) { alert("District not found"); return; }
+                const district = districtSelect.value;
+                const rainfall = parseFloat(document.getElementById("rainfall").value);
+                const temperature = parseFloat(document.getElementById("temperature").value);
 
-    const payload = {
-      avg_temp:     temperature,
-      max_temp:     temperature + 5,
-      min_temp:     temperature - 8,
-      avg_rain:     rainfall,
-      rain_std:     stats.rain_std,
-      total_rain:   rainfall * 30,
-      avg_humidity: stats.avg_humidity,
-      avg_wind:     stats.avg_wind,
-    };
+                if (!district) { alert("Please select a district"); return; }
 
-    const result = await predictRisk(payload);
+                try {
+                    const stats = await fetchDistrictStats(district);
+                    if (!stats) { alert("District data not found"); return; }
 
-    // ---------- Update UI using the IDs in the HTML ----------
-    const scoreEl   = document.getElementById("riskScore");
-    const titleEl   = document.getElementById("riskTitle");
-    const descEl    = document.getElementById("riskDescription");
-    const badgeEl   = document.getElementById("riskLevel");
+                    // Send the full 8-feature payload using exact DB averages
+                    const payload = {
+                        avg_temp: temperature,
+                        max_temp: stats.max_temp,
+                        min_temp: stats.min_temp,
+                        avg_rain: rainfall,
+                        rain_std: stats.rain_std,
+                        total_rain: stats.total_rain,
+                        avg_humidity: stats.avg_humidity,
+                        avg_wind: stats.avg_wind
+                    };
 
-    // score circle
-    scoreEl.textContent = Math.round(result.confidence * 100);
+                    const result = await predictRisk(payload);
 
-    // title
-    titleEl.textContent = `${district} Risk Assessment`;
+                    // Update UI Elements
+                    const scoreEl   = document.getElementById("riskScore");
+                    const titleEl   = document.getElementById("riskTitle");
+                    const descEl    = document.getElementById("riskDescription");
+                    const badgeEl   = document.getElementById("riskLevel");
+                    const baselineEl = document.getElementById("districtBaseline");
 
-    // description
-    descEl.textContent =
-      `Predicted risk: ${result.risk_category} — confidence ${(result.confidence*100).toFixed(1)}%`;
+                    // Colors
+                    const color = riskColor(result.risk_category);
+                    
+                    scoreEl.textContent = Math.round(result.confidence * 100);
+                    titleEl.textContent = `${district} Risk Assessment`;
+                    descEl.textContent  = `Predicted risk: ${result.risk_category} — confidence ${(result.confidence*100).toFixed(1)}%`;
 
-    // badge
-    const color = riskColor(result.risk_category);
-    badgeEl.textContent = `${result.risk_category.toUpperCase()} RISK`;
-    badgeEl.style.background = color + "22";
-    badgeEl.style.color = color;
-    badgeEl.style.border = `1px solid ${color}55`;
+                    badgeEl.textContent = `${result.risk_category.toUpperCase()} RISK`;
+                    badgeEl.style.background = color + "22";
+                    badgeEl.style.color = color;
+                    badgeEl.style.border = `1px solid ${color}55`;
 
-    // circle glow matches risk color
-    document.querySelector(".result-circle").style.borderColor = color;
-    scoreEl.style.color = color;
-  });
-</script>
+                    document.querySelector(".result-circle").style.borderColor = color;
+                    scoreEl.style.color = color;
 
+                    // Add the Baseline Text to resolve the contradiction
+                    const allPreds = await fetchAllPredictions();
+                    const overallData = allPreds.predictions.find(p => p.district === district);
+                    if (overallData) {
+                        baselineEl.style.display = "block";
+                        baselineEl.innerHTML = `📊 <b>District Baseline:</b> This region is classified as <span style="color:${riskColor(overallData.risk_category)}; font-weight:bold;">${overallData.risk_category.toUpperCase()} RISK</span> overall.`;
+                    }
+
+                    // --- GENERATE AI REASON & MEASURES ---
+                    let reason = "";
+                    let measures = [];
+
+                    if (result.risk_category === 'High') {
+                        reason = "The AI model detected critical climate vulnerability. This district exhibits extreme thermal stress and highly unpredictable precipitation patterns, threatening local agriculture and infrastructure.";
+                        if (stats.max_temp > 45) {
+                            measures.push("<b>Heat Action Plan:</b> Mandate the construction of public cooling centers and ensure uninterrupted power grids during peak summer.");
+                            measures.push("<b>Water Management:</b> Implement strict water rationing policies and subsidize drought-resistant seed distribution for farmers.");
+                        }
+                        if (stats.rain_std > 8) {
+                            measures.push("<b>Flood Mitigation:</b> Immediate desilting of local drainage networks and mapping of high-risk flood zones for evacuation.");
+                            measures.push("<b>Housing Policy:</b> Enforce strict zoning laws to prevent new construction in low-lying, flood-prone areas.");
+                        }
+                        if (measures.length === 0) {
+                            measures.push("<b>Emergency Response:</b> Deploy rapid-response disaster management teams and allocate emergency relief funds.");
+                        }
+                    } 
+                    else if (result.risk_category === 'Medium') {
+                        reason = "The AI model identified moderate climate stressors. While not immediately catastrophic, shifting rainfall patterns and rising temperatures require proactive municipal planning to prevent future crises.";
+                        if (stats.max_temp > 42) {
+                            measures.push("<b>Urban Greening:</b> Launch large-scale tree plantation drives to mitigate the urban heat island effect.");
+                            measures.push("<b>Public Health:</b> Issue early warning heat advisories through local SMS and media channels.");
+                        }
+                        if (stats.rain_std > 5) {
+                            measures.push("<b>Water Conservation:</b> Mandate rainwater harvesting systems for all new commercial and residential buildings.");
+                            measures.push("<b>Agricultural Support:</b> Provide crop insurance and micro-irrigation subsidies to local farmers.");
+                        }
+                        if (measures.length === 0) {
+                            measures.push("<b>Monitoring:</b> Establish a district-level climate monitoring committee to track seasonal anomalies.");
+                        }
+                    } 
+                    else {
+                        reason = "The region demonstrates highly stable climate indicators with minimal exposure to extreme weather events. The environment is currently conducive to stable agriculture and urban development.";
+                        measures.push("<b>Maintenance:</b> Continue regular environmental audits and maintain existing ecological buffer zones.");
+                        measures.push("<b>Readiness:</b> Maintain standard disaster response drills without the need for emergency resource diversion.");
+                        measures.push("<b>Sustainable Planning:</b> Focus on long-term sustainable urbanization to keep risk levels low.");
+                    }
+
+                    document.getElementById("ai-analysis").style.display = "block";
+                    document.getElementById("reason-text").textContent = reason;
+                    
+                    const listEl = document.getElementById("measures-list");
+                    listEl.innerHTML = "";
+                    measures.forEach(m => {
+                        const li = document.createElement("li");
+                        li.innerHTML = m;
+                        li.style.marginBottom = "10px";
+                        listEl.appendChild(li);
+                    });
+
+                } catch (error) {
+                    console.error("Prediction error:", error);
+                    alert("Failed to generate prediction. Check if the backend is running.");
+                }
+            });
+        });
+    </script>
 </body>
-
 </html>

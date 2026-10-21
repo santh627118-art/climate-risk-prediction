@@ -65,3 +65,8 @@ def all_predictions():
         })
     results.sort(key=lambda x: x['confidence'], reverse=True)
     return {"count": len(results), "predictions": results}
+    
+@app.get("/api/climate-stats")
+def climate_stats():
+    rows = get_all_rows()
+    return {"stats": rows}

@@ -2,7 +2,6 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -11,7 +10,6 @@
     <link rel="stylesheet" href="css/style.css">
 
     <style>
-
         .auth-page {
             min-height: 100vh;
             display: flex;
@@ -77,6 +75,7 @@
             font-weight: 700;
             cursor: pointer;
             margin-top: 5px;
+            transition: 0.2s;
         }
 
         .auth-btn:hover {
@@ -100,201 +99,102 @@
             margin: 15px 0;
             line-height: 1.5;
         }
-
     </style>
-
 </head>
 
-
 <body>
+    <div class="auth-page">
+        <div class="auth-card">
+            <div class="section-label">CLIMATE INTELLIGENCE</div>
+            <h1>Create Account</h1>
+            <p>Register to access climate risk assessments and reports.</p>
 
+            <form id="registerForm">
+                <div class="form-group">
+                    <label>FULL NAME</label>
+                    <input type="text" id="name" placeholder="Enter your name" required>
+                </div>
 
-<div class="auth-page">
+                <div class="form-group">
+                    <label>EMAIL</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
 
+                <div class="form-group">
+                    <label>ROLE</label>
+                    <select id="role" required>
+                        <option value="">Select role</option>
+                        <option>Student</option>
+                        <option>Researcher</option>
+                        <option>Government / Official</option>
+                        <option>Other</option>
+                    </select>
+                </div>
 
-    <div class="auth-card">
+                <div class="form-group">
+                    <label>PASSWORD</label>
+                    <input type="password" id="password" placeholder="Create a password (min 6 chars)" required>
+                </div>
 
-        <div class="section-label">
-            CLIMATE INTELLIGENCE
+                <div class="form-group">
+                    <label>CONFIRM PASSWORD</label>
+                    <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+                </div>
+
+                <p class="terms">
+                    By creating an account, you agree to use the platform responsibly and only for authorized purposes.
+                </p>
+
+                <button type="submit" class="auth-btn">Create Account →</button>
+            </form>
+
+            <div class="auth-link">
+                Already have an account? <a href="login.html">Login</a>
+            </div>
         </div>
-
-        <h1>
-            Create Account
-        </h1>
-
-        <p>
-            Register to access climate risk
-            assessments and reports.
-        </p>
-
-
-        <form id="registerForm">
-
-
-            <div class="form-group">
-
-                <label>
-                    FULL NAME
-                </label>
-
-                <input
-                    type="text"
-                    id="name"
-                    placeholder="Enter your name"
-                    required
-                >
-
-            </div>
-
-
-            <div class="form-group">
-
-                <label>
-                    EMAIL
-                </label>
-
-                <input
-                    type="email"
-                    id="email"
-                    placeholder="Enter your email"
-                    required
-                >
-
-            </div>
-
-
-            <div class="form-group">
-
-                <label>
-                    ROLE
-                </label>
-
-                <select id="role">
-
-                    <option value="">
-                        Select role
-                    </option>
-
-                    <option>
-                        Student
-                    </option>
-
-                    <option>
-                        Researcher
-                    </option>
-
-                    <option>
-                        Government / Official
-                    </option>
-
-                    <option>
-                        Other
-                    </option>
-
-                </select>
-
-            </div>
-
-
-            <div class="form-group">
-
-                <label>
-                    PASSWORD
-                </label>
-
-                <input
-                    type="password"
-                    id="password"
-                    placeholder="Create a password"
-                    required
-                >
-
-            </div>
-
-
-            <div class="form-group">
-
-                <label>
-                    CONFIRM PASSWORD
-                </label>
-
-                <input
-                    type="password"
-                    id="confirmPassword"
-                    placeholder="Confirm your password"
-                    required
-                >
-
-            </div>
-
-
-            <p class="terms">
-                By creating an account, you agree to use
-                the platform responsibly and only for
-                authorized purposes.
-            </p>
-
-
-            <button
-                type="submit"
-                class="auth-btn"
-            >
-                Create Account →
-            </button>
-
-
-        </form>
-
-
-        <div class="auth-link">
-
-            Already have an account?
-
-            <a href="login.html">
-                Login
-            </a>
-
-        </div>
-
     </div>
 
+    <!-- FIREBASE REGISTRATION SCRIPT -->
+    <script type="module">
+        import { auth, createUserWithEmailAndPassword } from './js/firebase.js';
+        
+        // Note: If you want to save the Name and Role to the database, 
+        // you would import 'updateProfile' from firebase/auth here.
 
-</div>
-
-
-<script>
-
-    document
-        .getElementById("registerForm")
-        .addEventListener("submit", function(event) {
-
+        document.getElementById("registerForm").addEventListener("submit", async function(event) {
             event.preventDefault();
 
-            const password =
-                document.getElementById("password").value;
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+            const role = document.getElementById("role").value;
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
 
-            const confirmPassword =
-                document.getElementById("confirmPassword").value;
-
-
+            // 1. Check if passwords match
             if (password !== confirmPassword) {
-
                 alert("Passwords do not match.");
-
                 return;
-
             }
 
+            // 2. Check password length (Firebase requires min 6 characters)
+            if (password.length < 6) {
+                alert("Password must be at least 6 characters long.");
+                return;
+            }
 
-            alert(
-                "Registration form submitted. Backend authentication will be connected next."
-            );
-
+            // 3. Create user in Firebase
+            try {
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+            
+                console.log("User registered:", userCredential.user);
+                alert(`Account created successfully for ${name}! Redirecting to login...`);
+                window.location.href = "login.html";
+                
+            } catch (error) {
+                alert("Registration Error: " + error.message);
+            }
         });
-
-</script>
-
-
+    </script>
+    
 </body>
-
 </html>

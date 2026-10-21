@@ -32,3 +32,19 @@ build/
 # OS
 .DS_Store
 Thumbs.db
+# Ignore Python cache and virtual environment
+venv/
+__pycache__/
+*.pyc
+
+# Ignore database connection details
+.env
+.env.local
+
+# Ignore heavy model files
+backend/models/*.pkl
+backend/datasets/processed/*.csv
+
+# Ignore system files
+.DS_Store
+Thumbs.db

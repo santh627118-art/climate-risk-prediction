@@ -40,3 +40,9 @@ function summarize(predictions) {
 function riskColor(cat) {
   return cat === "High" ? "#ef4444" : cat === "Medium" ? "#f59e0b" : "#22c55e";
 }
+
+// ---------- All Climate Stats ----------
+async function fetchAllClimateStats() {
+  const res = await fetch(`${API_BASE}/api/climate-stats`);
+  return res.json();
+}
