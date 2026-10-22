@@ -1,0 +1,86 @@
+\chapter{Proposed System}
+
+\section{System Overview}
+
+The proposed AI-Based Climate Risk and Migration Prediction System is a web-based platform designed to study climate risks across all 36 districts of Maharashtra. It uses climate data collected from 2000 to 2024 to understand weather patterns and identify districts that may face higher climate risks. The system combines climate information with population data and historical disaster records to get a better understanding of the conditions in each district.
+
+The system uses a Composite Climate Risk Index to calculate risk levels and machine learning algorithms, including XGBoost, to classify districts into Low, Medium, and High climate-risk categories. A FastAPI backend connects the machine learning model to the web dashboard and provides the required results through APIs. The dashboard uses an interactive map and charts to display district-wise risk levels, making the results easier to understand. The main aim of the system is to help users identify vulnerable districts and support better planning for climate-related challenges.
+
+\section{Components of the System}
+
+The proposed Climate Risk and Migration Prediction System consists of several connected components. Each component performs a specific task, from collecting climate and population data to predicting district-wise climate risk and displaying the results on an interactive dashboard. The main components of the system are explained below (Figure 3.1).
+
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{Data Collection Module} \\
+    \textbf{Climate, Population, and Disaster Data:} This module collects climate data from NASA POWER, population information from Census of India, and historical disaster records from EM-DAT. District boundary data is also used to display the results on a map. Migration-related data can be included to study the vulnerability of people in different districts.
+
+    \item \textbf{Data Preprocessing Module} \\
+    \textbf{Data Cleaning and Preparation:} The collected datasets are checked for missing values, duplicate records, and differences in district names. The data is cleaned and organized so that information from different sources can be combined properly. \\
+    \textbf{Feature Engineering:} Important features such as rainfall, temperature, population, and disaster records are prepared for machine learning. These features help the system analyze climate conditions and estimate the risk level of each district.
+
+    \item \textbf{Machine Learning Module} \\
+    \textbf{Model Training:} Machine learning algorithms, including Random Forest, XGBoost, and Logistic Regression, are trained using the prepared data. The models learn patterns in the data to classify districts into Low, Medium, and High climate-risk categories. \\
+    \textbf{Model Evaluation:} The models are evaluated using suitable performance measures. Based on the current project results, XGBoost achieved approximately 75\% accuracy. The model results are compared to identify the most suitable model for the system.
+
+    \item \textbf{Backend and Database Module} \\
+    \textbf{FastAPI Backend:} The backend connects the machine learning models with the frontend dashboard. It processes requests, provides district-wise risk results through APIs, and sends the required information to the user interface. \\
+    \textbf{Database:} PostgreSQL is used to store and manage the prepared data and prediction results, according to the implemented database design.
+
+    \item \textbf{GIS and Visualization Module} \\
+    \textbf{Interactive Map:} Leaflet is used to display Maharashtra's 36 districts on an interactive map. Different colors represent different climate-risk categories, helping users identify districts with higher risk. \\
+    \textbf{Charts and District Details:} The dashboard presents relevant climate information, risk categories, and other available district-level details through charts and visual summaries.
+
+    \item \textbf{Output Module} \\
+    \textbf{Result Display:} The final results are displayed through the web dashboard. Users can view district-wise climate-risk levels and explore the available information to understand vulnerable areas. The system is intended to support climate-risk assessment and planning. Migration predictions should be presented only when supported by suitable data and model validation.
+\end{enumerate}
+
+Each component works together to provide a system for analyzing climate risks across Maharashtra. By combining data processing, machine learning, backend services, and GIS visualization, the system makes district-level results easier to understand.
+
+\section{Architecture/Framework:}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{image2.png}
+    \caption{System Architecture of the Climate Risk and Management Prediction System}
+    \label{fig:architecture}
+\end{figure}
+
+\section{Algorithm and Process Design:}
+
+The system follows these main steps:
+
+\begin{enumerate}[label=\arabic*.]
+    \item Collect climate, population, disaster, and available migration-related data.
+    \item Clean and preprocess the collected datasets.
+    \item Match district names and combine the relevant data.
+    \item Select and prepare the features required for model training.
+    \item Divide the dataset into training and testing sets.
+    \item Train Random Forest, XGBoost, and Logistic Regression models.
+    \item Evaluate the models and compare their performance.
+    \item Generate district-wise climate-risk classifications.
+    \item Send the results through the FastAPI backend and store them in PostgreSQL, as implemented.
+    \item Display the results on the web dashboard using charts and an interactive Leaflet map
+\end{enumerate}
+
+\section{Details of Hardware \& Software}
+
+\subsection*{Hardware Requirements}
+\begin{itemize}
+    \item Computer or laptop
+    \item Minimum 4 GB RAM; 8 GB or more recommended
+    \item Dual-core processor or better
+    \item Internet connection for accessing online datasets and development resources
+\end{itemize}
+
+\subsection*{Software Requirements}
+\begin{itemize}
+    \item Operating System: Windows or Linux
+    \item Programming Language: Python
+    \item Frontend: HTML, CSS, and JavaScript
+    \item Backend: FastAPI
+    \item Database: PostgreSQL
+    \item Machine Learning: Pandas, NumPy, Scikit-learn, and XGBoost
+    \item GIS Visualization: Leaflet
+    \item Development Tools: Visual Studio Code, Git, and GitHub
+    \item Data Sources: NASA POWER, Census of India, and EM-DAT
+\end{itemize}

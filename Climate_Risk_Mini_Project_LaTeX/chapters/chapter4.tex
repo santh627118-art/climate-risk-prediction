@@ -1,0 +1,246 @@
+\chapter{Design and Methodology}
+
+\section{Design Details}
+
+The system is designed to make it easier for users to analyze financial documents and find answers to their questions. It follows a modular structure in which each component performs a specific task, such as extracting document content, dividing text into smaller sections, retrieving relevant information, and generating answers. This design makes the system easier to maintain and allows individual components to be updated when required.
+
+\subsection{Entity-Relationship (ER) Diagram}
+
+The Entity-Relationship (ER) diagram shows how the different entities in the system are organized and connected. It represents the relationships between users, documents, pages, text chunks, queries, responses, and other components used in document processing and question answering (Figure 4.1)
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{image3.png}
+    \caption{ER Diagram}
+    \label{fig:er_diagram}
+\end{figure}
+
+\subsubsection{Key Entities and Their Attributes}
+
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{User} \\
+    The User entity stores basic details of people using the system, such as their user ID, email, role, and account creation date. This helps identify users and manage their access.
+    \item \textbf{Prediction\_Log} \\
+    The Prediction\_Log entity records each prediction made by a user. It stores the district, model used, predicted risk category, confidence score, and time of prediction for future reference.
+    \item \textbf{District} \\
+    The District entity contains information about Maharashtra's 36 districts, including district name, population, and area. This helps compare districts while assessing climate risks.
+    \item \textbf{Climate\_Data} \\
+    The Climate\_Data entity stores historical climate information for each district, including temperature, rainfall, rainfall variation, and disaster count. This data helps identify past climate patterns and possible risks.
+    \item \textbf{Model} \\
+    The Model entity stores details of the machine learning models used in the project, including their names, versions, and accuracy. This helps track model performance.
+    \item \textbf{AI\_Analysis} \\
+    The AI\_Analysis entity stores explanations for predictions and suggested measures to reduce climate risks. It helps users understand why a district may be vulnerable and what actions could be considered.
+\end{enumerate}
+
+\subsubsection{Relationships Between Entities}
+
+The main relationships between the entities are as follows:
+
+\begin{itemize}
+    \item One user can upload multiple documents.
+    \item Each document can contain multiple pages.
+    \item Each page can be divided into multiple text chunks.
+    \item Each chunk can have a corresponding embedding and BM25 entry.
+    \item One user can submit multiple queries.
+    \item Each query can generate a response.
+    \item Each query can be associated with the language model used to process it.
+    \item A response may be linked to a table when tabular information is available.
+    \item Multiple embeddings may be associated with a vector index, depending on the database design.
+\end{itemize}
+
+\subsubsection{Design Advantages}
+
+The ER design provides several benefits:
+
+\noindent\textbf{Scalability:} Documents are divided into smaller chunks, making it easier to process and retrieve information from large files.
+
+\noindent\textbf{Hybrid Retrieval:} The system combines keyword search and semantic search to find relevant content.
+
+\noindent\textbf{Modularity:} Individual components, such as the retrieval method or language model, can be updated independently.
+
+\noindent\textbf{Traceability:} Queries, document chunks, and responses can be linked to help track how an answer was generated.
+
+\subsection{UML Activity Diagram}
+
+The UML Activity Diagram represents the sequence of activities performed by the system, starting with document upload and ending with the display of the generated answer. It shows how information moves between the different stages of the application (Figure 4.2).
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{image4.png}
+    \caption{UML Diagram}
+    \label{fig:uml_diagram}
+\end{figure}
+
+\subsubsection{Activity Flow}
+
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{District Selection and Data Retrieval} \\
+    The process starts when the user selects a district from the dropdown menu on the frontend. The request is sent to the FastAPI backend, which fetches the available historical climate data for that district from the PostgreSQL database.
+    \item \textbf{Auto-fill and Data Preparation} \\
+    The retrieved climate data is displayed in the input fields automatically, so the user does not have to enter the values manually. After checking the details, the user clicks ``Generate AI Risk Prediction''. The system then sends the eight climate features to the backend for prediction.
+    \item \textbf{Risk Prediction Using XGBoost} \\
+    The backend passes the climate data to the trained XGBoost model stored in climate\_risk\_model.pkl. The model analyses the input values and predicts the risk category as High, Medium, or Low. It also calculates a confidence score to show how confident the model is in its prediction.
+    \item \textbf{Risk Analysis and Recommendation Generation} \\
+    After predicting the risk level, the system checks the climate values using predefined rules. For example, if the maximum temperature crosses a specified threshold, it can identify a possible heat-related risk. Based on the results, the system provides reasons for the predicted risk and suggests suitable government measures, such as heat action plans or flood mitigation measures.
+    \item \textbf{Generating the JSON Response} \\
+    The backend combines the predicted risk category, confidence score, reasons, and recommended measures into a JSON response. This response is then sent to the frontend so that the results can be displayed to the user.
+    \item \textbf{Displaying Results and Visualization} \\
+    Finally, the frontend displays the prediction results, including the risk score, risk category, and recommended measures. Different colours are used to make the risk levels easier to understand. Users can also view the results on the GIS map to identify areas facing different levels of climate risk and download a PDF report if the feature is available in the application.
+\end{enumerate}
+
+\subsubsection{Features of the Activity Design}
+
+\begin{itemize}
+    \item \textbf{Three-Tier Architecture:} The activity design separates the system into three main parts: the frontend, the backend with the database, and the machine learning model. Each part has its own role, making the system easier to manage, maintain, and update.
+    \item \textbf{Automatic Data Retrieval:} When the user selects a district, the system automatically fetches its historical climate data from the PostgreSQL database. This reduces the need for manual data entry and helps provide the required eight climate features for prediction.
+    \item \textbf{Explainable AI:} The system provides more than just a predicted risk category. It also explains the possible reasons behind the risk and suggests suitable measures based on predefined rules. This helps users understand the results more easily.
+    \item \textbf{Interactive Results and Visualization:} The system displays the predicted risk level, confidence score, and recommended measures on the frontend. Different colours help users identify risk levels quickly. The GIS map also helps users view climate risks across different districts, and a PDF report can be downloaded if the feature is available.
+\end{itemize}
+
+\subsection{Data Flow Diagram (DFD) -- Level 1}
+
+The Level 1 Data Flow Diagram shows how data moves through the AI-Based Climate Risk and Migration Prediction System. It includes the main components, such as the user, web interface, backend API, machine learning model, and PostgreSQL database. The diagram explains how the system takes user input, collects the required climate data, and processes it to predict the risk level for different districts of Maharashtra. It also shows how the prediction results are used to provide risk explanations and suggest suitable government measures. Overall, the diagram helps us understand how the different parts of the system work together to generate useful climate risk information.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{image5.png}
+    \caption{DFD Diagram}
+    \label{fig:dfd_diagram}
+\end{figure}
+
+\subsubsection{External Entity: User}
+
+The User is the main external entity that interacts with the AI-Based Climate Risk Prediction System. The user may be a government official, urban planner, or climate researcher who needs information about climate risks in different districts. Through the web interface, the user can select a district, view climate risk information on the map, and generate a risk assessment report. The user's input starts the processing flow, and the final results are displayed back to the user.
+
+\subsubsection{Core Processes}
+
+The system consists of five main processes that work together to predict climate risks and provide useful information to the user.
+
+\begin{itemize}
+    \item \textbf{P1: Authentication and Session Management} \\
+    This process manages user login and registration. Firebase Authentication is used to verify the user's email and password. After successful verification, the user can access the climate risk dashboard. It also helps maintain the user's login session and prevents unauthorized access.
+    \item \textbf{P2: District Data Retrieval} \\
+    When the user selects a district, the system retrieves the related climate data from the PostgreSQL database (D1). The data contains eight features: average temperature, maximum temperature, minimum temperature, rainfall, rainfall variability, total rainfall, humidity, and wind speed. These values are used as input for the climate risk prediction.
+    \item \textbf{P3: AI Model Inference} \\
+    In this process, the eight climate features are given to the trained XGBoost model stored in model.pkl. The model analyses the input values and predicts the climate risk category for the selected district. The result is classified as High, Medium, or Low risk, along with the corresponding prediction score, if available.
+    \item \textbf{P4: Rule-Based Analysis Generation} \\
+    After the risk category is predicted, the system checks the climate values against predefined conditions to suggest suitable actions. For example, if the maximum temperature exceeds 45$^\circ$C, the system can recommend measures related to heat safety. Based on the conditions met, it generates a simple explanation of the risk and suggests relevant measures that government authorities can consider.
+    \item \textbf{P5: Response and Visualization} \\
+    In the final process, the predicted risk category, score, and recommended measures are sent to the frontend in JSON format. The dashboard displays the results using suitable visual elements, including risk indicators and a GIS map. The user can also generate a PDF report using jsPDF to save or share the assessment results.
+\end{itemize}
+
+\subsubsection{Data Stores}
+
+The system uses three main data stores to manage climate data, user information, and the trained machine learning model.
+
+\begin{itemize}
+    \item \textbf{D1: PostgreSQL Database (District Climate Data)} \\
+    This database stores historical climate data for all 36 districts of Maharashtra. It includes 24 years of NASA POWER data, such as temperature, rainfall, humidity, and wind speed, along with census data. When a user selects a district, the backend retrieves the eight climate features needed by the machine learning model to predict the risk category.
+    \item \textbf{D2: Firebase Authentication (User Credentials)} \\
+    Firebase Authentication is used to manage user login and registration securely. It handles email and password authentication and manages the information required to maintain user sessions. This helps ensure that only authenticated users can access the dashboard and generate climate risk reports.
+    \item \textbf{D3: ML Model File (XGBoost Weights)} \\
+    The trained XGBoost classifier is saved as a .pkl (pickle) file. It contains the trained model, including the decision trees used to make predictions. When a prediction is requested, the FastAPI backend loads the model and uses it to analyse the selected district's climate features. Based on these inputs, the model predicts whether the district falls under the High, Medium, or Low climate risk category
+\end{itemize}
+
+\subsubsection{External System: Firebase \& NASA POWER APIs}
+
+The system integrates with two critical external systems to handle authentication and data sourcing without hosting heavy infrastructure locally:
+
+\noindent\textbf{Firebase Authentication (Google):} Firebase is a critical external system responsible for secure user management. It handles the registration, login, and session token generation for users (Government officials, researchers). By leveraging Firebase, the system ensures enterprise-grade security (password hashing, OTPs, etc.) without needing to build a custom authentication backend.
+
+\noindent\textbf{NASA POWER API (NASA):} The Prediction Of Worldwide Energy Resources (POWER) API is the external data source used during the training phase of this project. It provided the historical satellite-based meteorological data (Temperature, Rainfall, Humidity, Wind Speed) for the 36 districts of Maharashtra over 24 years. This enabled the machine learning model to learn long-term climate patterns without the need for local weather stations.
+
+\subsubsection{Workflow Summary}
+
+The workflow begins when the user logs into the system using Firebase Authentication and selects a district through the web interface. Based on the selected district, the backend retrieves the corresponding historical climate data from the PostgreSQL database. The eight required climate features, including temperature, rainfall, humidity, and wind speed, are then filled into the prediction form.
+
+When the user clicks ``Generate Prediction,'' the climate data is passed to the trained XGBoost machine learning model. The model analyses the input values and predicts the district's climate risk category as High, Medium, or Low. The backend then checks the climate values against predefined rules to identify possible reasons for the predicted risk and suggest suitable measures for government authorities.
+
+Finally, the results are sent back to the frontend and displayed on the dashboard. The user can view the risk category through colour-coded indicators, explore the results on an interactive GIS map, and generate a downloadable PDF report. These features help users understand the predicted climate risks and support planning for disaster management.
+
+\subsubsection{Design Benefits}
+
+The DFD design offers several benefits to the AI-Based Climate Risk Prediction System. By separating the frontend, backend, and machine learning components, each part can perform its own tasks without unnecessarily affecting the others. This also helps the system handle data processing more efficiently while keeping the user interface responsive.
+
+The use of FastAPI, PostgreSQL, and XGBoost makes the system easier to maintain and update. For example, the machine learning model can be retrained when new climate data becomes available, and the database can be expanded as needed without requiring major changes to the entire system.
+
+Another benefit is that the flow of data is easy to follow, from the user's district selection to the final risk prediction and recommended measures. This helps users understand how the system processes climate information and presents its results.
+
+The design can also be adapted for other regions or similar prediction tasks with suitable changes to the data and model. For example, the same approach could be used for air quality prediction or agricultural yield forecasting. This makes the system flexible and useful for future development
+
+\section{Methodology}
+
+The methodology of the proposed system explains how climate data is collected, processed, analysed, and presented to the user. It combines historical climate information, database management, machine learning, and data visualization to predict climate risks for different districts of Maharashtra. The work is divided into the following steps.
+
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{User Interface (HTML/CSS/JavaScript)} \\
+    The system provides a web-based dashboard through which users can access the main features. Users can log in securely using Firebase Authentication, view an interactive map of Maharashtra, select a district, and generate a climate risk prediction. The interface displays the results in a simple and understandable format.
+    \item \textbf{Data Collection and Preprocessing} \\
+    Historical climate data from 2000 to 2024 was collected using the NASA POWER API. Census 2011 data and EM-DAT disaster records were also included in the dataset. The collected data was processed using Pandas to handle missing values, correct inconsistencies, and maintain uniform district names. This step helped prepare the data for further analysis.
+    \item \textbf{Feature Engineering} \\
+    The collected climate data was used to identify features that could help in predicting climate risks. Additional features, such as temperature anomaly, rainfall variability, and heat index, were considered to represent different climate conditions. A Climate Risk Index was also developed to help define the target categories used for model training.
+    \item \textbf{Database and API Development (FastAPI and PostgreSQL)} \\
+    After preprocessing, the required climate data for the 36 districts was stored in a PostgreSQL database. A FastAPI backend was developed to connect the database, machine learning model, and frontend. It retrieves the required district data and passes it to the model when a user requests a prediction.
+    \item \textbf{Model Training and Prediction} \\
+    An XGBoost classifier was trained using the prepared dataset to classify climate risk into three categories: Low, Medium, and High. The trained model achieved 75\% accuracy and was saved as a .pkl file for later use. When a user selects a district and requests a prediction, the backend loads the saved model and uses the available climate features to predict the risk category.
+    \item \textbf{Rule-Based Analysis and Recommendations} \\
+    After the prediction, the system checks the climate values against predefined conditions to identify possible risks and suggest suitable measures. For example, if the maximum temperature exceeds 45$^\circ$C, the system can recommend heat-related safety measures. These rules help provide explanations for the results and suggest actions that government authorities can consider.
+    \item \textbf{Result Display and Visualization} \\
+    The final results, including the predicted risk category, confidence score, and recommended measures, are displayed on the dashboard. Colour-coded risk indicators help users understand the results quickly, while interactive maps created using Leaflet show the risk information for different districts. The system also allows users to generate PDF reports that can be used for reference and disaster management planning.
+\end{enumerate}
+
+\section{Algorithm Implementation}
+
+The AI-Based Climate Risk Prediction System uses different algorithms and techniques to analyse climate data and predict the risk level of each district. These methods work together to process the data, make predictions, and display the results in an understandable way. The main components used in the implementation are explained below.
+
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{Data Preprocessing and Feature Engineering} \\
+    The first step is to clean and combine the historical climate data collected from NASA POWER with the available Census 2011 records. Missing values and inconsistencies are handled to prepare the dataset for analysis. Additional features, such as temperature anomaly and rainfall variability, are also considered.
+    \begin{itemize}
+        \item \textbf{Temperature Anomaly:} Shows how much the temperature differs from the historical average of a district.
+        \item \textbf{Rainfall Variability:} Helps identify changes in rainfall patterns by measuring how much rainfall values vary.
+    \end{itemize}
+    These features help the model analyse changes in climate conditions rather than relying only on average values.
+
+    \item \textbf{Gradient Boosting Algorithm (XGBoost)} \\
+    The system uses the XGBoost algorithm to classify districts into Low, Medium, or High climate risk categories. XGBoost builds multiple decision trees, where each new tree works to reduce the errors made by the previous trees. It is suitable for analysing structured data and identifying relationships between climate features, such as temperature and rainfall, and the predicted risk category.
+
+    \item \textbf{Database Querying (SQLAlchemy)} \\
+    SQLAlchemy is used by the backend to communicate with the PostgreSQL database. When the user selects a district, the system retrieves its corresponding climate data through a database query. The eight required climate features are then passed to the machine learning model for prediction. This approach helps the system retrieve only the data needed for the selected district.
+
+    \item \textbf{Real-Time Prediction (FastAPI)} \\
+    FastAPI connects the frontend with the database and the trained machine learning model. When the user requests a prediction, the backend retrieves the required climate features and uses the saved XGBoost model (.pkl) to predict the risk category. If probability scores are available, the system also returns them along with the predicted category.
+
+    \item \textbf{Rule-Based Analysis} \\
+    After the model predicts the risk category, the system applies predefined rules to the climate values to generate explanations and suggest suitable measures. For example, if the maximum temperature exceeds 45$^\circ$C and rainfall variability is also high, the system can identify possible heat and rainfall-related concerns and suggest appropriate measures, such as a Heat Action Plan. \\
+    Combining machine learning with rule-based analysis helps the system provide both a predicted risk category and practical recommendations based on the climate conditions.
+
+    \item \textbf{Geographical Visualization (Leaflet and GeoJSON)} \\
+    The system uses Leaflet.js to display climate risk information on an interactive map of Maharashtra. A GeoJSON file provides the geographical boundaries of the districts. Based on the prediction results received from the backend, the frontend assigns different colours to the districts, such as red for high risk, orange for medium risk, and green for low risk. This makes it easier for users to identify districts that may require more attention.
+\end{enumerate}
+
+Overall, these components work together to process climate data, predict risk categories, and present the results through maps and recommendations. The modular design also makes it easier to maintain the system and update individual components when required.
+
+\section{Details of Hardware and Software}
+
+\subsection{Hardware Requirements}
+\begin{itemize}
+    \item \textbf{Processor (CPU):} Intel Core i5 or i7 (10th generation or above) or AMD Ryzen 5 or 7.
+    \item \textbf{RAM:} A minimum of 8 GB is required, while 16 GB is recommended for better performance when running multiple applications and local servers.
+    \item \textbf{Storage:} An SSD with at least 256 GB of space is recommended for storing climate datasets, project files, and the local database.
+    \item \textbf{Internet Connection:} An internet connection is needed to access Firebase Authentication, download climate datasets, and use online services required by the application.
+    \item \textbf{GPU (Optional):} A dedicated graphics card is not necessary for normal predictions using XGBoost. However, it may be useful when training larger machine learning models
+\end{itemize}
+
+\subsection{Software Requirements}
+\begin{itemize}
+    \item \textbf{Frontend Technologies (HTML5, CSS3, JavaScript):} These technologies are used to build the website, including the dashboard, district selection, and interactive features.
+    \item \textbf{Backend Framework (FastAPI, Uvicorn):} FastAPI connects the frontend, database, and machine learning model, while Uvicorn runs the backend application.
+    \item \textbf{Database (PostgreSQL, SQLAlchemy):} PostgreSQL stores district climate data, and SQLAlchemy helps manage and retrieve the required information.
+    \item \textbf{Machine Learning and Data Processing (Scikit-learn, XGBoost, Pandas, NumPy):} These libraries help prepare climate data, create useful features, and train models to classify climate risk levels.
+    \item \textbf{Authentication (Firebase Authentication):} Firebase manages user registration and login to provide secure access to the application.
+    \item \textbf{Data Visualization (Leaflet.js, Chart.js):} Leaflet.js displays Maharashtra's interactive district map, while Chart.js presents climate risk information through charts.
+    \item \textbf{PDF Report Generation (jsPDF, jspdf-autotable):} These libraries help users download PDF reports containing prediction results and related information.
+    \item \textbf{Programming Languages (Python, JavaScript):} Python handles backend operations and machine learning, while JavaScript manages website interactions and dynamic content.
+    \item \textbf{Dependency Management (pip, requirements.txt, venv):} These tools help install and organize Python packages, while a virtual environment keeps project dependencies separate.
+\end{itemize}

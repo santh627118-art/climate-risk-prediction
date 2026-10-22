@@ -1,0 +1,128 @@
+================================================================================
+CONVERSION NOTES: CLIMATE RISK AND MANAGEMENT PREDICTION REPORT
+================================================================================
+Project: Climate Risk and Management Prediction
+Department: Department of Computer Engineering, SIES Graduate School of Technology
+Academic Year: 2026-2027
+Students:
+  1. Santhiya Murugesh (124A1142)
+  2. Akshata Sonsurkar (124A1157)
+  3. Shravani Desai (124A1153)
+Supervisor: Prof. Sunil K Punjabi
+
+1. OBJECTIVE & SINGLE SOURCE OF TRUTH
+--------------------------------------------------------------------------------
+- Content Source of Truth: The supplied Word document "climate risk (1).docx" 
+  (and its matching export "climate risk (1).pdf").
+- Formatting Source of Truth: The supplied LaTeX project template 
+  "TE_Mini Project template_Latex (1).zip".
+- Mandate: Absolute content preservation without rewriting, summarizing,
+  omitting, or fabricating any text, data, or results.
+
+2. CONTENT PRESERVATION AUDIT
+--------------------------------------------------------------------------------
+- All front matter, chapters (Chapters 1 to 6), sections, subsections,
+  tables, lists, figure captions, bibliography entries, plagiarism report,
+  publication details, and certificate pages from the Word document were
+  transferred verbatim.
+- No sentences were paraphrased or rephrased.
+- No grammar, punctuation, or spelling was modified.
+- No technical claims, equations, or numbers were changed.
+
+3. PRESERVED DISCREPANCIES & INCONSISTENCIES FROM WORD DOCUMENT
+--------------------------------------------------------------------------------
+As explicitly mandated by the master prompt instructions ("If something appears
+incorrect, incomplete, inconsistent, or duplicated, preserve it and report the
+issue separately. Do not silently fix it"):
+
+1. List of Figures & Tables vs Body Content:
+   - In the Word document, the "List of Figures" table contains captions from
+     an earlier project template ("1.1 Project Schedule– Gantt Chart", "3.1
+     Architecture of Advanced Retrieval-Augmented Generation", "5.1 User
+     Interface", "5.5 Evaluation Metrics Visualization", etc.).
+   - The "List of Tables" table lists "5.1 Average and Per-Query Evaluation
+     Metrics for RAG System".
+   - The "List of Abbreviations" table lists financial/RAG terms (BM25, FY,
+     IR, LLM, Q/Q, RAG, Y/Y).
+   - In accordance with the strict preservation rule, these tables were NOT
+     altered or replaced and are preserved exactly as written in the Word report.
+
+2. Chapter 4 Body Text Discrepancies:
+   - Section 4.1 "Design Details" in the Word report contains text describing
+     "analyze financial documents and find answers to their questions" and
+     modular chunk extraction.
+   - Section 4.1.1.2 "Relationships Between Entities" in the Word report
+     lists document chunks, embeddings, BM25, and language models.
+   - Section 4.1.1.3 "Design Advantages" discusses Hybrid Retrieval and
+     document chunking.
+   - Section 4.1.2 "UML Activity Diagram" mentions "starting with document
+     upload and ending with the display of the generated answer".
+   - All these paragraphs were present in the Word document and have been
+     preserved verbatim without alteration.
+
+3. Section 4.1.3.4 Heading Discrepancy:
+   - In the Word report Table of Contents, this section was titled "4.1.3.4
+     External System: OpenRouter API".
+   - In the Word report body text, this section is titled "4.1.3.4 External
+     System: Firebase & NASA POWER APIs".
+   - The body text heading has been preserved as "External System: Firebase &
+     NASA POWER APIs" reflecting the actual section contents in the report.
+
+4. Numbering Discrepancies in Chapter 5:
+   - The AI Prediction Engine figure in the Word report is captioned "Figure 5.2:
+     Climate Risk Prediction and AI Analysis" (re-using 5.2 after Figure 5.2
+     Interactive GIS Risk Map). This exact caption text was preserved.
+   - In Chapter 5, two subsections share the label "5.1.4" in the Word report:
+     "5.1.4 AI Prediction Engine and Analysis" and "5.1.4 Report Generation".
+     Both sections are preserved in full.
+
+5. End Matter (Plagiarism, Publication, Certificates):
+   - The Plagiarism Report image in the Word document is a DrillBit scan for
+     "Advanced Retrieval-Augmented Generation for Fin...".
+   - The Publication Details list an ICAIEHS-2025 conference submission titled
+     "Advanced Retrieval-Augmented Generation for Financial Documents".
+   - The Certificates section contains 4 certificates for Vaibhav Kachare,
+     Devdatta Temgire, Dheeraj Shriyan, and Serin Kaushik.
+   - All three sections have been preserved exactly as they appeared in the
+     Word document.
+
+4. IMAGES AND FIGURES
+--------------------------------------------------------------------------------
+All 17 images from the Word document were extracted losslessly from the .docx
+archive and placed in the "figures/" directory:
+- image1.jpeg  : SIES Graduate School of Technology cover page logo
+- image2.png   : Figure 3.1 System Architecture
+- image3.png   : Figure 4.1 ER Diagram
+- image4.png   : Figure 4.2 UML Activity Diagram
+- image5.png   : Figure 4.3 Level 1 DFD
+- image6.png   : Figure 5.1 Dashboard & GIS Map
+- image7.png   : Figure 5.2 Interactive GIS Risk Map
+- image8.png   : Figure 5.3 (labelled 5.2) Climate Risk Prediction and AI Analysis
+- image9.png   : Figure 5.4 Report Generation Screenshot
+- image10.png  : Figure 5.5 Login Interface
+- image11.png  : Figure 5.5 Registration Interface
+- image12.png  : Figure 5.6 Navigation Bar with User Profile and Logout
+- image13.jpeg : DrillBit Plagiarism Report Scan
+- image14.jpeg : Project Certificate 1
+- image15.jpeg : Project Certificate 2
+- image16.jpeg : Project Certificate 3
+- image17.jpeg : Project Certificate 4
+
+5. TABLES AND BIBLIOGRAPHY
+--------------------------------------------------------------------------------
+- Table 2.1: Comparative Analysis of Existing Systems (10 literature entries)
+  formatted with wrapping columns to avoid margin overflow.
+- Table 5.1: Comparative Performance of ML Models (Accuracy, Precision, Recall,
+  F1-Score for Logistic Regression, Random Forest, XGBoost) formatted cleanly.
+- References [1] to [8]: Transferred verbatim into the LaTeX bibliography and
+  mirrored into "references.bib".
+
+6. COMPILATION AND VERIFICATION
+--------------------------------------------------------------------------------
+- Engine: Tectonic / XeLaTeX / pdfLaTeX compatible.
+- Output PDF: Generated in "output/Climate_Risk_Mini_Project_Report.pdf".
+- No text clipping, overlapping elements, or missing pages.
+- Front matter uses Roman numerals; main content uses Arabic numerals starting
+  at Chapter 1.
+- No unresolved conversion issues remain.
+================================================================================

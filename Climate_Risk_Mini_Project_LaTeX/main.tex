@@ -1,0 +1,469 @@
+\documentclass[12pt,a4paper]{report}
+
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+% Custom centered chapter format for front matter
+\newcommand{\chaptercenter}[1]{%
+  \titleformat{\chapter}[display]
+    {\normalfont\bfseries\centering\fontsize{24}{28}\selectfont}
+    {}
+    {0pt}
+    {} % No label
+  \chapter*{#1} % Print chapter title
+  \titleformat{\chapter}[display] % Restore main format
+    {\normalfont\huge\bfseries}
+    {\chaptertitlename\ \thechapter}
+    {-1pt}
+    {\huge}
+  \titlespacing*{\chapter}{0pt}{15pt}{20pt} % Restore spacing
+}
+
+\usepackage{setspace}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{tocloft}
+\usepackage{newtxtext} % Times New Roman
+\usepackage{fancyhdr}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage[numbers]{natbib}
+\usepackage{placeins}
+\usepackage{newtxmath}
+\usepackage{adjustbox}
+\usepackage{subcaption}
+\usepackage[font=footnotesize,labelfont=bf,justification=centering]{caption}
+
+\graphicspath{{figures/}{./}}
+
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+\geometry{margin=1in}
+\setstretch{1.5}
+
+% Page style setup
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \cfoot{\thepage}
+}
+
+\fancypagestyle{fancy}{%
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0.4pt}
+  \fancyhead[R]{\leftmark}
+  \fancyfoot[C]{\textit{Department of Computer Engineering}}
+  \fancyfoot[R]{\textit{\thepage}}
+}
+
+\pagestyle{plain}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{}
+
+% Switch to fancy style only for numbered chapters
+\let\oldchapter\chapter
+\renewcommand{\chapter}{\ifnum\value{chapter}>0 \clearpage\pagestyle{fancy}\fi\oldchapter}
+
+% Define title formats for front matter (centered for unnumbered chapters)
+\titleformat{\chapter}[display]
+{\normalfont\bfseries\centering\fontsize{24}{28}\selectfont}
+{}
+{0pt}
+{}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries}
+  {\thesection}{1em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries}
+  {\thesubsection}{1em}{}
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries}
+  {\thesubsubsection}{1em}{}
+
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries}
+  {\chaptertitlename\ \thechapter}
+  {-1pt}
+  {\huge}
+\titlespacing*{\chapter}{0pt}{15pt}{20pt}
+
+\begin{document}
+
+%-------------------- Title Page ---------------------
+\begin{titlepage}
+    \centering
+    \vspace*{0.5cm}
+    {\fontsize{20pt}{24pt}\bfseries CLIMATE RISK AND MANAGEMENT PREDICTION\par}
+    \vspace{0.8cm}
+    {\large Submitted in partial fulfillment of the requirements of the degree\par}
+    \vspace{0.3cm}
+    {\large\bfseries BACHELOR OF ENGINEERING\par}
+    {\large IN\par}
+    {\large\bfseries COMPUTER ENGINEERING\par}
+    \vspace{0.8cm}
+
+    \textbf{By}
+    \vspace{0.4cm}
+    \begin{spacing}{1.3}
+    {\large
+    \begin{tabular}{ll}
+        Santhiya Murugesh & 124A1142 \\[4pt]
+        Akshata Sonsurkar & 124A1157 \\[4pt]
+        Shravani Desai    & 124A1153
+    \end{tabular}\par
+    }
+    \end{spacing}
+
+    \vspace{0.8cm}
+    {\large Supervisor\\[6pt]
+    \textbf{Prof. Sunil K Punjabi}\par}
+
+    \vspace{0.6cm}
+    \includegraphics[width=0.45\textwidth]{image1.jpeg}\\[0.6em]
+
+    \begin{spacing}{1.4}
+    {\large\bfseries Department of Computer Engineering\\
+    \textbf{SIES Graduate School of Technology (Autonomous)}\\
+    Affiliated to University of Mumbai\\
+    \textbf{Nerul, Navi Mumbai -- 400706}\\
+    \textbf{A.Y. 2026--27}\par}
+    \end{spacing}
+\end{titlepage}
+
+\newpage
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+%-------------------- Certificate ---------------------
+\chaptercenter{\Huge \textbf{CERTIFICATE}}
+\thispagestyle{plain}
+\vspace{0.5cm}
+\begin{spacing}{1.6}
+This is to certify that the project entitled ``\textbf{Climate Risk and Management Prediction}'' is a bonafide work of the following students, submitted to the SIES Graduate School of Technology in partial fulfillment of the requirement for the award of the degree of \textbf{Bachelor of Engineering} in ``\textbf{Computer Engineering}''.
+\end{spacing}
+\vspace{0.5cm}
+
+\begin{center}
+\begin{tabular}{ll}
+    Santhiya Murugesh & 124A1142 \\[6pt]
+    Akshata Sonsurkar & 124A1157 \\[6pt]
+    Shravani Desai    & 124A1153 \\
+\end{tabular}
+\end{center}
+
+\vspace{1.5cm}
+\begin{center}
+\begin{tabular}{p{6.5cm} p{1.5cm} p{6.5cm}}
+    \centering Prof. Sunil K Punjabi & & \centering Prof. Sunil K Punjabi \tabularnewline
+    \centering\textbf{Supervisor} & & \centering\textbf{Mini Project Coordinator} \tabularnewline
+    \vspace{1.8cm} & & \vspace{1.8cm} \tabularnewline
+    \centering Dr. Aparna Bannore & & \centering Dr. K. Lakshmisudha \tabularnewline
+    \centering\textbf{Head of Department} & & \centering\textbf{Principal} \tabularnewline
+\end{tabular}
+\end{center}
+
+\newpage
+
+%-------------------- Project Report Approval ---------------------
+\chaptercenter{\textbf{PROJECT REPORT APPROVAL}}
+\thispagestyle{plain}
+\vspace{0.5cm}
+
+\begin{spacing}{1.6}
+This Mini Project entitled ``\textbf{Climate Risk and Management Prediction}'' by following students is approved for the degree of \textbf{Bachelor of Engineering in Computer Engineering}.
+\end{spacing}
+\vspace{0.5cm}
+
+\begin{center}
+\begin{tabular}{ll}
+    \textbf{Santhiya Murugesh} & \textbf{124A1142} \\[6pt]
+    \textbf{Akshata Sonsurkar} & \textbf{124A1157} \\[6pt]
+    \textbf{Shravani Desai}    & \textbf{124A1153} \\
+\end{tabular}
+\end{center}
+
+\vspace{1cm}
+\begin{center}
+    \textbf{Examiners}
+\end{center}
+\vspace{0.8cm}
+
+\begin{flushleft}
+\begin{minipage}{0.65\textwidth}
+1. \dotfill\\[4pt]
+\centering (Internal Examiner Name \& Sign)
+
+\vspace{1.5cm}
+
+\raggedright
+2. \dotfill\\[4pt]
+\centering (External Examiner Name \& Sign)
+\end{minipage}
+\end{flushleft}
+
+\vspace{1.5cm}
+\begin{flushleft}
+Date:\\[0.8cm]
+Place: SIES GST, Nerul, Navi Mumbai.
+\end{flushleft}
+
+\newpage
+
+%-------------------- Acknowledgement ---------------------
+\chaptercenter{\textbf{ACKNOWLEDGEMENT}}
+\addcontentsline{toc}{chapter}{ACKNOWLEDGEMENT}
+\thispagestyle{plain}
+\vspace{0.5cm}
+
+We would like to express our thanks to the people who have helped us the most throughout our project. We are grateful to our guide \textbf{Prof. Sunil K Punjabi} and coordinator, \textbf{Prof. Sunil K Punjabi} for nonstop support for the project.
+
+A special thanks goes to each other who worked together as a team in completing the project, where we all exchanged our own interesting ideas and thoughts and made it possible to complete our project with all accurate information. We also wish to thank our parents for their personal support and attention, who inspired us to go our own way.
+
+We would also like to extend our sincere gratitude to our Principal, \textbf{Dr. K. Lakshmisudha}, and our Head of the Department, \textbf{Dr. Aparna Bannore}, for their continuous support and encouragement.
+
+We would also like to thank our other faculty members for providing us with all the required resources and references for the project.
+
+\vspace{1cm}
+\begin{flushright}
+    \textbf{Project Team}\\[4pt]
+    Santhiya Murugesh\\
+    Akshata Sonsurkar\\
+    Shravani Desai
+\end{flushright}
+
+\newpage
+
+%-------------------- Abstract ---------------------
+\chaptercenter{\textbf{ABSTRACT}}
+\addcontentsline{toc}{chapter}{ABSTRACT}
+\thispagestyle{plain}
+\vspace{0.5cm}
+
+Climate change is increasing extreme weather events such as droughts, floods, heavy rainfall, and heatwaves. In Maharashtra, these conditions affect agriculture, water availability, and people's livelihoods, sometimes forcing families to migrate in search of better opportunities. The Climate Risk and Migration Prediction System aims to identify climate risks and assess migration vulnerability across all 36 districts of Maharashtra.
+
+The system uses climate data from NASA POWER, population data from the Census of India, and historical disaster records from EM-DAT. Machine learning algorithms, including XGBoost, Random Forest, and Logistic Regression, are used to classify districts into Low, Medium, and High climate-risk categories. During testing, XGBoost achieved an accuracy of 75\%, performing better than the other two models.
+
+The system includes a FastAPI backend and a web dashboard developed using HTML, CSS, and JavaScript, with an interactive Leaflet map to display district-wise risk levels. It aims to help authorities identify vulnerable areas, plan resources, and prepare for climate-related disasters. The project supports the United Nations Sustainable Development Goals related to climate action, sustainable cities, and resilient infrastructure.
+
+\vspace{0.8cm}
+\noindent\textbf{Keywords:} Climate Risk, Migration Prediction, Machine Learning, XG Boost, GIS, Maharashtra.
+
+\newpage
+
+%-------------------- Table of Contents ---------------------
+\begingroup
+\tableofcontents
+\clearpage
+\endgroup
+
+%-------------------- List of Figures ---------------------
+\chaptercenter{\textbf{List of Figures}}
+\addcontentsline{toc}{chapter}{List of Figures}
+\thispagestyle{plain}
+
+\vspace{0.5cm}
+\begin{center}
+\begin{tabular}{|c|p{10.5cm}|c|}
+\hline
+\textbf{Figure No.} & \textbf{Figure Caption} & \textbf{Page No.} \\
+\hline
+1.1 & Project Schedule-- Gantt Chart & 2 \\
+\hline
+3.1 & Architecture of Advanced Retrieval-Augmented Generation & 8 \\
+\hline
+4.1 & ER Diagram & 10 \\
+\hline
+4.2 & UML Diagram & 13 \\
+\hline
+4.3 & DFD Diagram & 15 \\
+\hline
+5.1 & User Interface & 21 \\
+\hline
+5.2 & File Upload Interface & 22 \\
+\hline
+5.3 & Model Selection Interface & 23 \\
+\hline
+5.4 & Response Generation Example & 24 \\
+\hline
+5.5 & Evaluation Metrics Visualization & 26 \\
+\hline
+\end{tabular}
+\end{center}
+
+\newpage
+
+%-------------------- List of Tables ---------------------
+\chaptercenter{\textbf{List of Tables}}
+\addcontentsline{toc}{chapter}{List of Tables}
+\thispagestyle{plain}
+
+\vspace{0.5cm}
+\begin{center}
+\begin{tabular}{|c|p{10.5cm}|c|}
+\hline
+\textbf{Table No.} & \textbf{Table Caption} & \textbf{Page No.} \\
+\hline
+5.1 & Average and Per-Query Evaluation Metrics for RAG System & 26 \\
+\hline
+\end{tabular}
+\end{center}
+
+\newpage
+
+%-------------------- List of Abbreviations ---------------------
+\chaptercenter{\textbf{List of Abbreviations}}
+\addcontentsline{toc}{chapter}{List of Abbreviations}
+\thispagestyle{plain}
+
+\vspace{0.5cm}
+\begin{center}
+\begin{tabular}{|c|p{12cm}|}
+\hline
+API & Application Programming Interface \\
+\hline
+BM25 & Best Matching 25 (a ranking function used by search engines) \\
+\hline
+CPU & Central Processing Unit \\
+\hline
+DFD & Data Flow Diagram \\
+\hline
+ER & Entity Relationship \\
+\hline
+FY & Financial Year \\
+\hline
+GPU & Graphics Processing Unit \\
+\hline
+IR & Information Retrieval \\
+\hline
+LLM & Large Language Model \\
+\hline
+NLP & Natural Language Processing \\
+\hline
+PDF & Portable Document Format \\
+\hline
+Q/Q & Quarter-over-Quarter \\
+\hline
+RAG & Retrieval-Augmented Generation \\
+\hline
+SSD & Solid-State Drive \\
+\hline
+UI & User Interface \\
+\hline
+UML & Unified Modeling Language \\
+\hline
+Y/Y & Year-over-Year \\
+\hline
+\end{tabular}
+\end{center}
+
+\newpage
+
+%-------------------- Main Content Starts Here ---------------------
+\clearpage
+\pagenumbering{arabic}
+\pagestyle{fancy}
+
+\input{chapters/chapter1.tex}
+\input{chapters/chapter2.tex}
+\input{chapters/chapter3.tex}
+\input{chapters/chapter4.tex}
+\input{chapters/chapter5.tex}
+\input{chapters/chapter6.tex}
+
+%-------------------- Bibliography ---------------------
+\clearpage
+\chaptercenter{\textbf{Bibliography}}
+\addcontentsline{toc}{chapter}{Bibliography}
+\markboth{Bibliography}{}
+
+\begin{thebibliography}{8}
+
+\bibitem{linardos2022}
+V.~Linardos, M.~Drakaki, P.~Tzionas, and Y.~L. Karnavas, ``Machine Learning in Disaster Management: Recent Developments in Methods and Applications,'' \emph{Machine Learning and Knowledge Extraction}, vol.~4, no.~2, pp.~446--473, 2022. DOI: \url{https://doi.org/10.3390/make4020020}.
+
+\bibitem{haggag2021}
+M.~Haggag, A.~S. Siam, W.~El-Dakhakhni, P.~Coulibaly, and E.~Hassini, ``A Deep Learning Model for Predicting Climate-Induced Disasters,'' \emph{Natural Hazards}, vol.~107, pp.~1009--1034, 2021. DOI: \url{https://doi.org/10.1007/s11069-021-04620-0}.
+
+\bibitem{haggag2022}
+M.~Haggag, A.~Yosri, W.~El-Dakhakhni, and E.~Hassini, ``Interpretable Data-Driven Model for Climate-Induced Disaster Damage Prediction: The First Step in Community Resilience Planning,'' \emph{International Journal of Disaster Risk Reduction}, vol.~73, article 102884, 2022. DOI: \url{https://doi.org/10.1016/j.ijdrr.2022.102884}.
+
+\bibitem{diehr2025}
+J.~Diehr, A.~Ogunyiola, and O.~Dada, ``Artificial Intelligence and Machine Learning-Powered GIS for Proactive Disaster Resilience in a Changing Climate,'' \emph{Annals of GIS}, vol.~31, no.~2, pp.~287--300, 2025. DOI: \url{https://doi.org/10.1080/19475683.2025.2473596}.
+
+\bibitem{li2025}
+X.~Li and A.~Mostafavi, ``Machine Learning Approach for Disaster Risk and Resilience Assessment in Coupled Human Infrastructure Systems Performance,'' \emph{npj Natural Hazards}, vol.~2, article 56, 2025. DOI: \url{https://doi.org/10.1038/s44304-025-00104-4}.
+
+\bibitem{census2011}
+Government of India, Ministry of Home Affairs, Office of the Registrar General and Census Commissioner, Census of India 2011: Migration Tables. Available at: \url{https://censusindia.gov.in/nada/index.php/catalog/10861}.
+
+\bibitem{nasapower}
+NASA, Prediction Of Worldwide Energy Resources (POWER) Project. Available at: \url{https://power.larc.nasa.gov/}.
+
+\bibitem{emdat}
+Centre for Research on the Epidemiology of Disasters (CRED), EM-DAT: The International Disaster Database. Available at: \url{https://www.emdat.be/}.
+
+\end{thebibliography}
+
+%-------------------- Plagiarism Report ---------------------
+\clearpage
+\chaptercenter{\textbf{Plagiarism Report}}
+\addcontentsline{toc}{chapter}{Plagiarism Report}
+\markboth{Plagiarism Report}{}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{image13.jpeg}
+\end{figure}
+
+%-------------------- Publication Details ---------------------
+\clearpage
+\chaptercenter{\textbf{Publication Details / Project Achievements}}
+\addcontentsline{toc}{chapter}{Publication Details / Project Achievements}
+\markboth{Publication Details / Project Achievements}{}
+
+\vspace{0.5cm}
+\noindent\textbf{Conference:} ICAIEHS- 2025: MULTINOVA 1.0 :International Conference on Artificial Intelligence in Engineering, Healthcare and Sciences \\
+\noindent\textbf{Track:} AI in Computer \\
+\noindent\textbf{Paper ID:} 170 \\
+\noindent\textbf{Title:} Advanced Retrieval-Augmented Generation for Financial Documents \\
+\noindent\textbf{Status:} Submitted \\
+\noindent\textbf{Authors:} Dr. Aparna Bannore, Serin Kaushik, Dheeraj Shriyan, Devdatta Temgire, Vaibhav Kachare, Devesh Rajadhyax
+
+%-------------------- Certificates ---------------------
+\clearpage
+\chaptercenter{\textbf{Certificates}}
+\addcontentsline{toc}{chapter}{Certificates}
+\markboth{Certificates}{}
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{image14.jpeg}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{image15.jpeg}
+    \end{subfigure}
+
+    \vspace{0.4cm}
+
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{image16.jpeg}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{image17.jpeg}
+    \end{subfigure}
+\end{figure}
+
+\end{document}

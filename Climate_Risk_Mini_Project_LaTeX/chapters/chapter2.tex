@@ -1,0 +1,58 @@
+\chapter{Literature Survey}
+
+Climate change has increased the need for reliable methods to identify areas that may be affected by droughts, floods, heatwaves, and other extreme weather events. Traditional methods of studying climate risks often require analyzing large amounts of climate, population, and disaster data separately. Machine learning can help process this information, identify patterns, and classify areas according to their level of risk. Geographic Information System (GIS) technology also makes it easier to display these results on maps. This chapter discusses existing research related to climate risk assessment, machine learning, disaster prediction, and migration vulnerability. It also highlights the limitations of existing approaches and explains the need for the proposed system
+
+\section{Survey of Existing System}
+
+Several researchers have studied how machine learning can be used to predict disasters and assess climate risks. Some studies focus on predicting specific events, such as floods, while others use climate data and geographical information to identify vulnerable areas. These studies provide useful ideas for developing a system that can assess climate risks across different districts.
+
+Machine learning techniques such as XGBoost, Random Forest, and Logistic Regression can help analyze climate data and classify areas according to their risk levels. GIS technology can also display these results on a map, making them easier to understand. However, there is still a need for systems that bring climate data, population information, disaster records, and migration vulnerability together to provide a broader view of the problems faced by different district
+
+\subsection{Comparative Analysis of Existing Systems}
+
+\begin{table}[!htbp]
+\centering
+\caption{Comparative Analysis of Existing Systems}
+\label{tab:comparative_analysis}
+\vspace{0.2cm}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|c|p{4.2cm}|p{2.8cm}|p{4.2cm}|p{4.5cm}|}
+\hline
+\textbf{Sr. No.} & \textbf{Existing System / Research Paper} & \textbf{Method Used} & \textbf{Main Focus} & \textbf{Limitation} \\
+\hline
+1 & Linardos et al. (2022) -- Machine Learning in Disaster Management & Machine Learning and Deep Learning & Disaster prediction, risk assessment, and early warning & Covers different disaster applications but does not focus specifically on Maharashtra. \\
+\hline
+2 & Haggag et al. (2021) -- A Deep Learning Model for Predicting Climate-Induced Disasters & Deep Learning & Predicting flood disasters using climate data & Focuses mainly on flood prediction in a specific region. \\
+\hline
+3 & Haggag et al. (2022) -- Climate-Induced Disaster Damage Prediction & Machine Learning and interpretable models & Estimating disaster damage using climate and social data & Focuses on disaster damage rather than migration prediction. \\
+\hline
+4 & Diehr et al. (2025) -- AI and GIS for Disaster Resilience & AI, Machine Learning, and GIS & Mapping climate risks and supporting disaster planning & Identifies challenges such as data quality and model interpretability. \\
+\hline
+5 & Li and Mostafavi (2025) -- Disaster Risk and Resilience Assessment & Machine Learning, PCA, and clustering & Studying population and infrastructure resilience after disasters & Focuses on a particular disaster-affected region. \\
+\hline
+6 & Singha et al. (2024) -- Flood Hazard Assessment & Machine Learning and geospatial analysis & Identifying areas exposed to flood hazards & Mainly focuses on flood risk rather than multiple climate hazards. \\
+\hline
+7 & Yang et al. (2024) -- Climate Risks from Satellite Imagery & Machine Learning and satellite imagery & Assessing flood risks in Jakarta & Focuses on one city and one major hazard type. \\
+\hline
+8 & Essenfelder et al. (2025) -- Explainable AI for Climate Hazards & Explainable Artificial Intelligence & Identifying climate hazards relevant to agriculture & Focuses on agricultural hazards rather than district-level migration vulnerability. \\
+\hline
+9 & Existing GIS-Based Disaster Mapping Systems & GIS and spatial data analysis & Displaying disaster-prone areas on maps & Some systems mainly display risk information without combining it with migration-related factors. \\
+\hline
+10 & Proposed Climate Risk and Migration Prediction System & Machine Learning, FastAPI, and GIS & Analyzing climate risk across Maharashtra's 36 districts and displaying results on an interactive map & The quality of predictions depends on the availability and accuracy of climate, population, disaster, and migration data. \\
+\hline
+\end{tabular}%
+}
+\end{table}
+
+\section{Limitations of Existing System}
+
+From the studies reviewed, a few limitations can be identified:
+
+\begin{itemize}
+    \item Many systems focus on only one type of disaster, such as floods, instead of considering different climate-related risks.
+    \item Climate, population, and disaster data are often studied separately rather than together.
+    \item Some studies focus on specific locations and may not directly cover all 36 districts of Maharashtra.
+    \item Migration is not always considered when studying climate risks and the effects on local communities.
+    \item Some systems present results in ways that may be difficult for ordinary users to understand.
+    \item The accuracy of predictions can be affected by missing data, differences between data sources, and the time period covered
+\end{itemize}

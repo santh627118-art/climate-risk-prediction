@@ -1,0 +1,132 @@
+\chapter{Results and Discussions}
+
+\section{Implementation}
+
+\subsection{User Interface Overview}
+
+The Climate Risk and Migration Prediction System dashboard provides an overview of climate risks across all 36 districts of Maharashtra. Its dark-themed interface displays climate statistics, risk distribution charts, and a district list to help users identify areas that may need attention (Figure 5.1).
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{image6.png}
+    \caption{Dashboard \& GIS Map}
+    \label{fig:dashboard_gis_map}
+\end{figure}
+
+\subsection{Key Features}
+
+\begin{itemize}
+    \item \textbf{Risk Distribution:} A donut chart shows the percentage of districts classified as High, Medium, or Low risk.
+    \item \textbf{Climate Metrics:} Displays average maximum temperature, rainfall, and humidity across the state.
+    \item \textbf{District Risk List:} Shows all 36 districts with colour-coded risk levels and options to view details.
+    \item \textbf{Search and Filters:} Helps users find districts and filter them by risk category.
+    \item \textbf{Critical Alerts:} Highlights the number of high-risk districts for quick attention.
+    \item \textbf{Top 5 High-Risk Districts:} A bar chart displays the five districts identified as most vulnerable by the model.
+\end{itemize}
+
+\subsection{Interactive GIS Risk Map}
+
+The interactive GIS map displays climate risk levels across all 36 districts of Maharashtra using and OpenStreetMap base layer (Figure 5.2). The map uses GeoJSON district boundaries and prediction results from the FastAPI backend to show risk levels in different colours: red for High, orange for Medium, and green for Low. Users can click on a district to view details such as its risk category, confidence score, maximum temperature, and average rainfall. A search bar and filter options make it easier to locate districts and view specific risk categories.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{image7.png}
+    \caption{Interactive GIS Risk Map}
+    \label{fig:gis_risk_map}
+\end{figure}
+
+\subsection{AI Prediction Engine and Analysis}
+
+The AI prediction feature allows users to assess climate risks for a selected district. When a district is selected, its historical climate data is retrieved from the PostgreSQL database and displayed in the input fields (Figure 5.3).
+
+When the user clicks ``Generate AI Risk Prediction,'' the system sends the eight climate features to the FastAPI backend. The trained XGBoost model predicts the risk category and provides a confidence score, where available. The rule-based analysis then explains the possible reasons for the risk and suggests suitable government measures, such as heat safety plans or flood mitigation. These results help users understand the prediction and support climate risk management and planning.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{image8.png}
+    \caption{Climate Risk Prediction and AI Analysis}
+    \label{fig:ai_prediction}
+\end{figure}
+
+\subsection{Report Generation}
+
+The report generation module allows users to view district-wise climate risk information across Maharashtra, summarised into High, Medium, and Low risk categories (Figure 5.4).
+
+When the user clicks ``Generate Report,'' the system uses jsPDF and jsPDF-AutoTable to create a downloadable PDF. The report includes district risk categories, confidence scores, and reasons for the predictions. This helps government authorities save, review, and use the results for climate risk management and planning.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{image9.png}
+    \caption{Report Generation Page Screenshot}
+    \label{fig:report_generation}
+\end{figure}
+
+\subsection{Secure User Authentication}
+
+The system uses Firebase Authentication to manage user registration and login securely. Users must create an account with a valid email and password to access the dashboard (Figures 5.5 and 5.6).
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{image10.png}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{image11.png}
+    \end{subfigure}
+    \caption{Login and Registration Page}
+    \label{fig:auth_login}
+\end{figure}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{image12.png}
+    \caption{Navigation Bar with User Profile and Logout}
+    \label{fig:navbar}
+\end{figure}
+
+After successful login, the navigation bar displays the user's profile and a logout option instead of the login and registration buttons. Firebase manages the authentication process and user sessions, helping prevent unauthorized access to the application.
+
+\section{Results}
+
+The performance of the Climate Risk and Migration Prediction System was evaluated using the XGBoost classifier. The model achieved 75\% accuracy, with a precision of 0.76, recall of 0.75, and an F1-score of 0.75.
+
+The following metrics were used to evaluate the model:
+
+\begin{itemize}
+    \item \textbf{Accuracy:} Measures the percentage of correct predictions.
+    \item \textbf{Precision:} Shows how many predicted cases were classified correctly.
+    \item \textbf{Recall:} Measures how many actual cases were correctly identified.
+    \item \textbf{F1-Score:} Combines precision and recall to give a balanced performance measure.
+\end{itemize}
+
+\begin{table}[!htbp]
+\centering
+\caption{Comparative Performance of ML Models}
+\label{tab:model_performance}
+\vspace{0.3cm}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Algorithm} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} \\
+\hline
+Logistic Regression & 66.00\% & 0.65 & 0.66 & 0.65 \\
+\hline
+Random Forest & 74.44\% & 0.75 & 0.74 & 0.75 \\
+\hline
+XGBoost (Selected) & 75.00\% & 0.76 & 0.75 & 0.75 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Discussion of Results}
+
+The XGBoost model achieved 75\% accuracy, 0.76 precision, and 0.75 recall, showing good performance in predicting climate risk using historical weather data.
+
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{Model Effectiveness:} The model performed well in identifying High- and Low-Risk districts, helping highlight areas that may need greater attention.
+    \item \textbf{Medium-Risk Challenges:} Medium-Risk districts were harder to classify because their temperature and rainfall patterns can overlap with High- and Low-Risk categories.
+    \item \textbf{Important Climate Features:} Maximum temperature, rainfall variability, and wind speed were important factors in predicting climate risk. This shows that extreme weather changes can be as important as average conditions.
+    \item \textbf{Rule-Based Analysis:} The system combines XGBoost predictions with rule-based analysis to explain possible risk factors and suggest relevant government measures, making the results easier to understand and use.
+\end{enumerate}
