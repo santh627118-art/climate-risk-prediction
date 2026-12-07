@@ -1,4 +1,4 @@
-const API_BASE = "http://localhost:8000";
+const API_BASE = "https://climate-risk-prediction-2.onrender.com";
 
 // ---------- Districts ----------
 async function fetchDistricts() {
