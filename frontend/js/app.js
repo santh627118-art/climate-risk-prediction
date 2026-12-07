@@ -1,8 +1,13 @@
-const API_BASE = "https://climate-risk-prediction-2.onrender.com";
+const API_BASE =
+  typeof window !== "undefined" &&
+  (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
+    ? "http://localhost:8000"
+    : "https://climate-risk-prediction-4.onrender.com";
 
 // ---------- Districts ----------
 async function fetchDistricts() {
   const res = await fetch(`${API_BASE}/api/districts`);
+  if (!res.ok) throw new Error(`Failed to fetch districts (${res.status})`);
   return res.json();
 }
 
@@ -16,6 +21,7 @@ async function fetchDistrictStats(name) {
 // ---------- All Predictions ----------
 async function fetchAllPredictions() {
   const res = await fetch(`${API_BASE}/api/predictions`);
+  if (!res.ok) throw new Error(`Failed to fetch predictions (${res.status})`);
   return res.json();
 }
 
@@ -26,6 +32,7 @@ async function predictRisk(payload) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
   });
+  if (!res.ok) throw new Error(`Prediction request failed (${res.status})`);
   return res.json();
 }
 
@@ -44,5 +51,6 @@ function riskColor(cat) {
 // ---------- All Climate Stats ----------
 async function fetchAllClimateStats() {
   const res = await fetch(`${API_BASE}/api/climate-stats`);
+  if (!res.ok) throw new Error(`Failed to fetch climate stats (${res.status})`);
   return res.json();
 }
