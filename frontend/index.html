@@ -4,6 +4,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (function () {
+            try {
+                if (typeof URL === 'function' && window.history && typeof window.history.replaceState === 'function') {
+                    var url = new URL(window.location.href);
+                    if (url.searchParams.has('utm_source')) {
+                        url.searchParams.delete('utm_source');
+                        var cleanUrl = url.pathname + url.search + url.hash;
+                        window.history.replaceState(window.history.state, '', cleanUrl);
+                    }
+                }
+            } catch (e) {
+                // Ignore errors in restricted contexts
+            }
+        })();
+    </script>
 
     <title>Climate Risk Prediction System</title>
 
