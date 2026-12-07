@@ -14,7 +14,10 @@ app = FastAPI(
 )
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],          # for dev; tighten later
+    allow_origins=[
+        "http://localhost:5500",
+        "https://climate-risk-prediction-3.onrender.com"
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
